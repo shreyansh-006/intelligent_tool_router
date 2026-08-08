@@ -1,0 +1,37 @@
+{
+  "catalog": "mega_tools_catalog.json",
+  "description": "Labeled routing cases for the 150+ tool multi-domain catalog. must_include = tools that MUST be selected (recall); must_exclude = tools that must NOT be selected (precision traps).",
+  "cases": [
+    {"id": "M-01", "query": "How hot is it in Mumbai right now?", "must_include": ["environment.openweather_current_conditions"]},
+    {"id": "M-02", "query": "What's the current air quality in New Delhi?", "must_include": ["environment.air_quality_index_lookup"]},
+    {"id": "M-03", "query": "Transcribe the attached voice memo", "must_include": ["ai.whisper_speech_to_text"]},
+    {"id": "M-04", "query": "Generate an image of a red panda wearing a spacesuit", "must_include": ["ai.openai_image_generation"]},
+    {"id": "M-05", "query": "Stop the staging EC2 instance i-0abcdef", "must_include": ["infra.aws_ec2_stop_instance"]},
+    {"id": "M-06", "query": "Get the last 50 error log lines from the web-server container", "must_include": ["infra.docker_container_logs"]},
+    {"id": "M-07", "query": "Page on-call, the payments API is down", "must_include": ["observability.pagerduty_create_incident"]},
+    {"id": "M-08", "query": "Find the status of invoice inv_00912 in Stripe", "must_include": ["payments.stripe_retrieve_invoice"]},
+    {"id": "M-09", "query": "Open a GitHub pull request from feature/login into main", "must_include": ["developer.github_create_pull_request"]},
+    {"id": "M-10", "query": "Run a SQL query on BigQuery for signups per day", "must_include": ["analytics.bigquery_run_query"]},
+    {"id": "M-11", "query": "Calculate driving time between New York and Boston", "must_include": ["maps.google_maps_distance_matrix"]},
+    {"id": "M-12", "query": "Give me a quick summary of Nikola Tesla", "must_include": ["web.wikipedia_summary_fetch"]},
+    {"id": "M-13", "query": "Send the vendor the NDA for e-signature", "must_include": ["esign.docusign_send_envelope"]},
+    {"id": "M-14", "query": "Add jane@acme.com as a HubSpot contact", "must_include": ["crm.hubspot_create_contact"]},
+    {"id": "M-15", "query": "Open a Zendesk ticket for the customer's billing complaint", "must_include": ["support.zendesk_create_ticket"]},
+    {"id": "M-16", "query": "Schedule a Zoom call with the client for tomorrow", "must_include": ["video.zoom_create_meeting"]},
+    {"id": "M-17", "query": "Do I have any meetings next Tuesday morning?", "must_include": ["calendar.google_calendar_check_availability"]},
+    {"id": "M-18", "query": "Provision an Okta account for the new hire", "must_include": ["identity.okta_create_user"]},
+    {"id": "M-19", "query": "Scale the web deployment to 5 replicas", "must_include": ["infra.k8s_scale_deployment"]},
+    {"id": "M-20", "query": "Read the database password from Vault", "must_include": ["identity.vault_read_secret"]},
+
+    {"id": "M-21", "query": "File a Jira bug for the checkout crash and DM my manager on Slack", "must_include": ["project.jira_create_issue_v2", "messaging.slack_send_direct_message"], "must_exclude": ["project.jira_create_issue"]},
+    {"id": "M-22", "query": "Transcribe the voice memo and email the summary to legal", "must_include": ["ai.whisper_speech_to_text", "email.email_send_with_attachment"]},
+    {"id": "M-23", "query": "Upload the signed contract to Google Drive, DM my manager the link, and open a Jira task to follow up", "must_include": ["storage.gdrive_upload_file", "messaging.slack_send_direct_message", "project.jira_create_issue_v2"]},
+    {"id": "M-24", "query": "Create a Salesforce lead for Acme and add jane@acme.com as a HubSpot contact", "must_include": ["crm.salesforce_create_lead", "crm.hubspot_create_contact"]},
+    {"id": "M-25", "query": "Post a release note to the engineering Slack channel and open a GitHub PR from release into main", "must_include": ["messaging.slack_post_channel_message", "developer.github_create_pull_request"]},
+    {"id": "M-26", "query": "Query revenue by region in Snowflake and export the results to Excel", "must_include": ["analytics.snowflake_run_query", "analytics.export_data_to_excel"]},
+    {"id": "M-27", "query": "Check the weather forecast for London this weekend and put a reminder on my calendar", "must_include": ["environment.openweather_forecast", "calendar.google_calendar_create_event"]},
+    {"id": "M-28", "query": "Refund the customer's last Stripe payment and send them an email confirmation", "must_include": ["payments.stripe_create_refund"], "any_of": [["email.gmail_send_message", "email.sendgrid_send_email", "email.outlook_send_mail"]]},
+    {"id": "M-29", "query": "Create a high-priority Jira ticket for the broken checkout page", "must_include": ["project.jira_create_issue_v2"], "must_exclude": ["project.jira_create_issue"]},
+    {"id": "M-30", "query": "Translate this message to Spanish and post it to the Discord channel", "must_include": ["ai.translate_text", "messaging.discord_send_message"]}
+  ]
+}

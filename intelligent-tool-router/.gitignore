@@ -1,0 +1,22 @@
+# python
+backend/venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/chroma_data/
+
+# node
+frontend/node_modules/
+frontend/dist/
+
+# secrets / local
+.env
+*.local
+
+# OS
+.DS_Store
+
+# playwright artifacts (docs/*.png ARE committed as demo screenshots)
+frontend/e2e/*.png
+.playwright-mcp/
+mcp-*.png

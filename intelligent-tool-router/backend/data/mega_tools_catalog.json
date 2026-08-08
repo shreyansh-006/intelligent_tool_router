@@ -1,0 +1,5790 @@
+{
+  "catalog_version": "1.0.0",
+  "generated_for": "Large multi-domain productivity + engineering tool catalog (150+ tools)",
+  "source": "hand-authored across 25 domains for scale + hybrid-retrieval accuracy testing",
+  "routing_profile": "generic_semantic",
+  "tool_count": 156,
+  "clusters": [
+    "ai",
+    "analytics",
+    "calendar",
+    "cicd",
+    "crm",
+    "developer",
+    "docs",
+    "ecommerce",
+    "email",
+    "environment",
+    "esign",
+    "hr",
+    "identity",
+    "infra",
+    "maps",
+    "marketing",
+    "messaging",
+    "observability",
+    "payments",
+    "project",
+    "social",
+    "spreadsheets",
+    "storage",
+    "support",
+    "video",
+    "web"
+  ],
+  "near_duplicate_groups": [
+    [
+      "ai.openai_image_generation",
+      "ai.stable_diffusion_generate_image"
+    ],
+    [
+      "esign.docusign_send_envelope",
+      "esign.hellosign_send_signature_request",
+      "esign.adobe_sign_send_agreement"
+    ]
+  ],
+  "version_families": [
+    {
+      "family": "jira_create_issue",
+      "current": "project.jira_create_issue_v2",
+      "deprecated": [
+        "project.jira_create_issue"
+      ]
+    }
+  ],
+  "cross_cluster_traps": [],
+  "tools": [
+    {
+      "id": "messaging.slack_post_channel_message",
+      "name": "slack_post_channel_message",
+      "cluster": "messaging",
+      "description": "Post a message to a Slack channel visible to the whole team.",
+      "capabilities": "Post a message to a Slack channel visible to the whole team.",
+      "side_effects": "write",
+      "tags": [
+        "slack",
+        "chat",
+        "channel",
+        "broadcast",
+        "notify",
+        "team"
+      ],
+      "examples": [
+        "Post the release note to #engineering on Slack"
+      ],
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true,
+          "description": "channel"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "text"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "messaging.slack_send_direct_message",
+      "name": "slack_send_direct_message",
+      "cluster": "messaging",
+      "description": "Send a private 1:1 direct message to a single Slack user.",
+      "capabilities": "Send a private 1:1 direct message to a single Slack user.",
+      "side_effects": "write",
+      "tags": [
+        "slack",
+        "dm",
+        "private",
+        "ping",
+        "message"
+      ],
+      "examples": [
+        "DM my manager on Slack about the deploy"
+      ],
+      "parameters": [
+        {
+          "name": "user",
+          "type": "string",
+          "required": true,
+          "description": "user"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "text"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "messaging.slack_upload_file",
+      "name": "slack_upload_file",
+      "cluster": "messaging",
+      "description": "Upload a file or snippet to a Slack channel or DM.",
+      "capabilities": "Upload a file or snippet to a Slack channel or DM.",
+      "side_effects": "write",
+      "tags": [
+        "slack",
+        "file",
+        "upload",
+        "attachment",
+        "snippet"
+      ],
+      "examples": [
+        "Upload the logs to the Slack incident channel"
+      ],
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true,
+          "description": "channel"
+        },
+        {
+          "name": "file",
+          "type": "string",
+          "required": true,
+          "description": "file"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "messaging.teams_post_channel_message",
+      "name": "teams_post_channel_message",
+      "cluster": "messaging",
+      "description": "Post a message to a Microsoft Teams channel.",
+      "capabilities": "Post a message to a Microsoft Teams channel.",
+      "side_effects": "write",
+      "tags": [
+        "microsoft-teams",
+        "chat",
+        "channel",
+        "broadcast"
+      ],
+      "examples": [
+        "Post standup notes to the Teams channel"
+      ],
+      "parameters": [
+        {
+          "name": "team_id",
+          "type": "string",
+          "required": true,
+          "description": "team id"
+        },
+        {
+          "name": "channel_id",
+          "type": "string",
+          "required": true,
+          "description": "channel id"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "text"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "messaging.teams_send_chat_message",
+      "name": "teams_send_chat_message",
+      "cluster": "messaging",
+      "description": "Send a direct chat message to a Microsoft Teams user.",
+      "capabilities": "Send a direct chat message to a Microsoft Teams user.",
+      "side_effects": "write",
+      "tags": [
+        "microsoft-teams",
+        "chat",
+        "dm",
+        "message"
+      ],
+      "examples": [
+        "Message Priya on Teams"
+      ],
+      "parameters": [
+        {
+          "name": "user",
+          "type": "string",
+          "required": true,
+          "description": "user"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "text"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "messaging.discord_send_message",
+      "name": "discord_send_message",
+      "cluster": "messaging",
+      "description": "Send a message to a Discord channel via webhook or bot.",
+      "capabilities": "Send a message to a Discord channel via webhook or bot.",
+      "side_effects": "write",
+      "tags": [
+        "discord",
+        "chat",
+        "channel",
+        "message",
+        "community"
+      ],
+      "examples": [
+        "Announce the event in the Discord server"
+      ],
+      "parameters": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "required": true,
+          "description": "channel id"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "description": "content"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "messaging.sms_send_text",
+      "name": "sms_send_text",
+      "cluster": "messaging",
+      "description": "Send an SMS text message to a phone number via Twilio.",
+      "capabilities": "Send an SMS text message to a phone number via Twilio.",
+      "side_effects": "write",
+      "tags": [
+        "sms",
+        "twilio",
+        "text",
+        "phone",
+        "message"
+      ],
+      "examples": [
+        "Text the on-call engineer the alert"
+      ],
+      "parameters": [
+        {
+          "name": "to",
+          "type": "string",
+          "required": true,
+          "description": "to"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "description": "body"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "email.gmail_send_message",
+      "name": "gmail_send_message",
+      "cluster": "email",
+      "description": "Send an email through Gmail.",
+      "capabilities": "Send an email through Gmail.",
+      "side_effects": "write",
+      "tags": [
+        "gmail",
+        "email",
+        "send",
+        "mail"
+      ],
+      "examples": [
+        "Email the quarterly report to finance@corp.com"
+      ],
+      "parameters": [
+        {
+          "name": "to",
+          "type": "string",
+          "required": true,
+          "description": "to"
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": "subject"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "description": "body"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "email.gmail_create_draft",
+      "name": "gmail_create_draft",
+      "cluster": "email",
+      "description": "Create a Gmail draft without sending it.",
+      "capabilities": "Create a Gmail draft without sending it.",
+      "side_effects": "write",
+      "tags": [
+        "gmail",
+        "email",
+        "draft",
+        "compose"
+      ],
+      "examples": [
+        "Draft a reply to the customer but don't send it"
+      ],
+      "parameters": [
+        {
+          "name": "to",
+          "type": "string",
+          "required": true,
+          "description": "to"
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": "subject"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "description": "body"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "email.gmail_search_messages",
+      "name": "gmail_search_messages",
+      "cluster": "email",
+      "description": "Search the Gmail mailbox with a query.",
+      "capabilities": "Search the Gmail mailbox with a query.",
+      "side_effects": "read",
+      "tags": [
+        "gmail",
+        "email",
+        "search",
+        "inbox",
+        "find"
+      ],
+      "examples": [
+        "Find the invoice email from Stripe last week"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "query"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "email.outlook_send_mail",
+      "name": "outlook_send_mail",
+      "cluster": "email",
+      "description": "Send an email through Microsoft Outlook.",
+      "capabilities": "Send an email through Microsoft Outlook.",
+      "side_effects": "write",
+      "tags": [
+        "outlook",
+        "email",
+        "send",
+        "mail",
+        "microsoft"
+      ],
+      "examples": [
+        "Send the agenda via Outlook to the team"
+      ],
+      "parameters": [
+        {
+          "name": "to",
+          "type": "string",
+          "required": true,
+          "description": "to"
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": "subject"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "description": "body"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "email.sendgrid_send_email",
+      "name": "sendgrid_send_email",
+      "cluster": "email",
+      "description": "Send a transactional email via SendGrid API.",
+      "capabilities": "Send a transactional email via SendGrid API.",
+      "side_effects": "write",
+      "tags": [
+        "sendgrid",
+        "email",
+        "transactional",
+        "api",
+        "send"
+      ],
+      "examples": [
+        "Send a password-reset email via SendGrid"
+      ],
+      "parameters": [
+        {
+          "name": "to",
+          "type": "string",
+          "required": true,
+          "description": "to"
+        },
+        {
+          "name": "template_id",
+          "type": "string",
+          "required": false,
+          "description": "template id"
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": false,
+          "description": "subject"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "email.email_send_with_attachment",
+      "name": "email_send_with_attachment",
+      "cluster": "email",
+      "description": "Send an email with one or more file attachments.",
+      "capabilities": "Send an email with one or more file attachments.",
+      "side_effects": "write",
+      "tags": [
+        "email",
+        "attachment",
+        "send",
+        "file",
+        "mail"
+      ],
+      "examples": [
+        "Email the signed PDF as an attachment to legal"
+      ],
+      "parameters": [
+        {
+          "name": "to",
+          "type": "string",
+          "required": true,
+          "description": "to"
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": "subject"
+        },
+        {
+          "name": "attachment",
+          "type": "string",
+          "required": true,
+          "description": "attachment"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "video.zoom_create_meeting",
+      "name": "zoom_create_meeting",
+      "cluster": "video",
+      "description": "Schedule a Zoom video meeting and return a join link.",
+      "capabilities": "Schedule a Zoom video meeting and return a join link.",
+      "side_effects": "write",
+      "tags": [
+        "zoom",
+        "video",
+        "meeting",
+        "call",
+        "conference",
+        "join-link"
+      ],
+      "examples": [
+        "Set up a Zoom call with the client tomorrow"
+      ],
+      "parameters": [
+        {
+          "name": "topic",
+          "type": "string",
+          "required": true,
+          "description": "topic"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": true,
+          "description": "start time"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "video.zoom_list_recordings",
+      "name": "zoom_list_recordings",
+      "cluster": "video",
+      "description": "List cloud recordings for a Zoom account or meeting.",
+      "capabilities": "List cloud recordings for a Zoom account or meeting.",
+      "side_effects": "read",
+      "tags": [
+        "zoom",
+        "recording",
+        "video",
+        "list"
+      ],
+      "examples": [
+        "Get the recording of yesterday's Zoom call"
+      ],
+      "parameters": [
+        {
+          "name": "meeting_id",
+          "type": "string",
+          "required": false,
+          "description": "meeting id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "video.google_meet_create_link",
+      "name": "google_meet_create_link",
+      "cluster": "video",
+      "description": "Create a Google Meet video conference link.",
+      "capabilities": "Create a Google Meet video conference link.",
+      "side_effects": "write",
+      "tags": [
+        "google-meet",
+        "video",
+        "call",
+        "conference",
+        "link"
+      ],
+      "examples": [
+        "Get a Google Meet link for the 1:1"
+      ],
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "video.webex_create_meeting",
+      "name": "webex_create_meeting",
+      "cluster": "video",
+      "description": "Schedule a Cisco Webex meeting.",
+      "capabilities": "Schedule a Cisco Webex meeting.",
+      "side_effects": "write",
+      "tags": [
+        "webex",
+        "cisco",
+        "video",
+        "meeting",
+        "conference"
+      ],
+      "examples": [
+        "Schedule a Webex with the vendor"
+      ],
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "required": true,
+          "description": "start"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "calendar.google_calendar_create_event",
+      "name": "google_calendar_create_event",
+      "cluster": "calendar",
+      "description": "Create a Google Calendar event with attendees and a time slot.",
+      "capabilities": "Create a Google Calendar event with attendees and a time slot.",
+      "side_effects": "write",
+      "tags": [
+        "google-calendar",
+        "event",
+        "schedule",
+        "invite",
+        "meeting"
+      ],
+      "examples": [
+        "Put a 30-min sync on my calendar Thursday 10am"
+      ],
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "required": true,
+          "description": "start"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "required": true,
+          "description": "end"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "calendar.google_calendar_check_availability",
+      "name": "google_calendar_check_availability",
+      "cluster": "calendar",
+      "description": "Check free/busy availability on Google Calendar for a time range.",
+      "capabilities": "Check free/busy availability on Google Calendar for a time range.",
+      "side_effects": "read",
+      "tags": [
+        "google-calendar",
+        "availability",
+        "free-busy",
+        "schedule",
+        "check"
+      ],
+      "examples": [
+        "Do I have meetings next Tuesday morning?"
+      ],
+      "parameters": [
+        {
+          "name": "start",
+          "type": "string",
+          "required": true,
+          "description": "start"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "required": true,
+          "description": "end"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "calendar.google_calendar_list_events",
+      "name": "google_calendar_list_events",
+      "cluster": "calendar",
+      "description": "List upcoming Google Calendar events.",
+      "capabilities": "List upcoming Google Calendar events.",
+      "side_effects": "read",
+      "tags": [
+        "google-calendar",
+        "events",
+        "list",
+        "agenda",
+        "upcoming"
+      ],
+      "examples": [
+        "What's on my calendar today?"
+      ],
+      "parameters": [
+        {
+          "name": "time_min",
+          "type": "string",
+          "required": false,
+          "description": "time min"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "calendar.outlook_calendar_create_event",
+      "name": "outlook_calendar_create_event",
+      "cluster": "calendar",
+      "description": "Create an event on an Outlook / Microsoft 365 calendar.",
+      "capabilities": "Create an event on an Outlook / Microsoft 365 calendar.",
+      "side_effects": "write",
+      "tags": [
+        "outlook",
+        "calendar",
+        "event",
+        "microsoft",
+        "schedule"
+      ],
+      "examples": [
+        "Add a review meeting to my Outlook calendar"
+      ],
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "required": true,
+          "description": "start"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "calendar.calendly_create_scheduling_link",
+      "name": "calendly_create_scheduling_link",
+      "cluster": "calendar",
+      "description": "Generate a Calendly scheduling link for booking meetings.",
+      "capabilities": "Generate a Calendly scheduling link for booking meetings.",
+      "side_effects": "write",
+      "tags": [
+        "calendly",
+        "scheduling",
+        "link",
+        "booking",
+        "meeting"
+      ],
+      "examples": [
+        "Send the prospect a Calendly link to book time"
+      ],
+      "parameters": [
+        {
+          "name": "event_type",
+          "type": "string",
+          "required": true,
+          "description": "event type"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "project.jira_create_issue",
+      "name": "jira_create_issue",
+      "cluster": "project",
+      "description": "DEPRECATED legacy v1 endpoint to create a Jira issue. Use create_issue_v2.",
+      "capabilities": "DEPRECATED legacy v1 endpoint to create a Jira issue. Use create_issue_v2.",
+      "side_effects": "write",
+      "tags": [
+        "jira",
+        "ticket",
+        "issue",
+        "legacy"
+      ],
+      "examples": [
+        "Open a Jira ticket (legacy)"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "description": "project"
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "required": true,
+          "description": "summary"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      },
+      "deprecated": true,
+      "replaced_by": "project.jira_create_issue_v2"
+    },
+    {
+      "id": "project.jira_create_issue_v2",
+      "name": "jira_create_issue_v2",
+      "cluster": "project",
+      "description": "Create a Jira issue with type, summary, assignee, and labels (current).",
+      "capabilities": "Create a Jira issue with type, summary, assignee, and labels (current).",
+      "side_effects": "write",
+      "tags": [
+        "jira",
+        "ticket",
+        "issue",
+        "bug",
+        "task",
+        "backlog",
+        "create"
+      ],
+      "examples": [
+        "File a Jira bug for the checkout crash and assign it to me"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "description": "project"
+        },
+        {
+          "name": "issue_type",
+          "type": "string",
+          "required": true,
+          "description": "issue type"
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "required": true,
+          "description": "summary"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      },
+      "replaces": "project.jira_create_issue"
+    },
+    {
+      "id": "project.jira_search_issues",
+      "name": "jira_search_issues",
+      "cluster": "project",
+      "description": "Search Jira issues using JQL.",
+      "capabilities": "Search Jira issues using JQL.",
+      "side_effects": "read",
+      "tags": [
+        "jira",
+        "search",
+        "jql",
+        "tickets",
+        "query",
+        "find"
+      ],
+      "examples": [
+        "Find all open Jira bugs assigned to me"
+      ],
+      "parameters": [
+        {
+          "name": "jql",
+          "type": "string",
+          "required": true,
+          "description": "jql"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "project.jira_transition_issue",
+      "name": "jira_transition_issue",
+      "cluster": "project",
+      "description": "Move a Jira issue to a new status (e.g. In Progress, Done).",
+      "capabilities": "Move a Jira issue to a new status (e.g. In Progress, Done).",
+      "side_effects": "write",
+      "tags": [
+        "jira",
+        "transition",
+        "status",
+        "workflow",
+        "move"
+      ],
+      "examples": [
+        "Move ENG-421 to Done"
+      ],
+      "parameters": [
+        {
+          "name": "issue_key",
+          "type": "string",
+          "required": true,
+          "description": "issue key"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": true,
+          "description": "status"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "project.asana_create_task",
+      "name": "asana_create_task",
+      "cluster": "project",
+      "description": "Create a task in an Asana project with a due date and assignee.",
+      "capabilities": "Create a task in an Asana project with a due date and assignee.",
+      "side_effects": "write",
+      "tags": [
+        "asana",
+        "task",
+        "todo",
+        "project",
+        "assign",
+        "due-date"
+      ],
+      "examples": [
+        "Add an Asana task to write the launch blog, due Friday"
+      ],
+      "parameters": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "description": "project id"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "project.asana_list_tasks",
+      "name": "asana_list_tasks",
+      "cluster": "project",
+      "description": "List tasks in an Asana project or assigned to a user.",
+      "capabilities": "List tasks in an Asana project or assigned to a user.",
+      "side_effects": "read",
+      "tags": [
+        "asana",
+        "tasks",
+        "list",
+        "project",
+        "todo"
+      ],
+      "examples": [
+        "What Asana tasks are due this week?"
+      ],
+      "parameters": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": false,
+          "description": "project id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "project.trello_create_card",
+      "name": "trello_create_card",
+      "cluster": "project",
+      "description": "Create a card on a Trello board list.",
+      "capabilities": "Create a card on a Trello board list.",
+      "side_effects": "write",
+      "tags": [
+        "trello",
+        "card",
+        "kanban",
+        "board",
+        "list"
+      ],
+      "examples": [
+        "Add a Trello card to the To Do list"
+      ],
+      "parameters": [
+        {
+          "name": "list_id",
+          "type": "string",
+          "required": true,
+          "description": "list id"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "project.linear_create_issue",
+      "name": "linear_create_issue",
+      "cluster": "project",
+      "description": "Create an issue in Linear for software teams.",
+      "capabilities": "Create an issue in Linear for software teams.",
+      "side_effects": "write",
+      "tags": [
+        "linear",
+        "issue",
+        "ticket",
+        "engineering",
+        "bug"
+      ],
+      "examples": [
+        "Create a Linear issue for the API timeout"
+      ],
+      "parameters": [
+        {
+          "name": "team_id",
+          "type": "string",
+          "required": true,
+          "description": "team id"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "project.clickup_create_task",
+      "name": "clickup_create_task",
+      "cluster": "project",
+      "description": "Create a task in ClickUp.",
+      "capabilities": "Create a task in ClickUp.",
+      "side_effects": "write",
+      "tags": [
+        "clickup",
+        "task",
+        "todo",
+        "project",
+        "assign"
+      ],
+      "examples": [
+        "Add a ClickUp task for the design review"
+      ],
+      "parameters": [
+        {
+          "name": "list_id",
+          "type": "string",
+          "required": true,
+          "description": "list id"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "project.monday_create_item",
+      "name": "monday_create_item",
+      "cluster": "project",
+      "description": "Create an item on a monday.com board.",
+      "capabilities": "Create an item on a monday.com board.",
+      "side_effects": "write",
+      "tags": [
+        "monday",
+        "item",
+        "board",
+        "work-management",
+        "task"
+      ],
+      "examples": [
+        "Create a monday.com item for the new hire onboarding"
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "type": "string",
+          "required": true,
+          "description": "board id"
+        },
+        {
+          "name": "item_name",
+          "type": "string",
+          "required": true,
+          "description": "item name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "docs.google_docs_create",
+      "name": "google_docs_create",
+      "cluster": "docs",
+      "description": "Create a new Google Doc from text content.",
+      "capabilities": "Create a new Google Doc from text content.",
+      "side_effects": "write",
+      "tags": [
+        "google-docs",
+        "document",
+        "create",
+        "doc",
+        "write"
+      ],
+      "examples": [
+        "Create a Google Doc with the meeting notes"
+      ],
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": false,
+          "description": "content"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "docs.google_docs_append_text",
+      "name": "google_docs_append_text",
+      "cluster": "docs",
+      "description": "Append text to an existing Google Doc.",
+      "capabilities": "Append text to an existing Google Doc.",
+      "side_effects": "write",
+      "tags": [
+        "google-docs",
+        "append",
+        "edit",
+        "document"
+      ],
+      "examples": [
+        "Add the action items to the notes doc"
+      ],
+      "parameters": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "required": true,
+          "description": "document id"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "text"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "docs.notion_create_page",
+      "name": "notion_create_page",
+      "cluster": "docs",
+      "description": "Create a Notion page under a parent page or database.",
+      "capabilities": "Create a Notion page under a parent page or database.",
+      "side_effects": "write",
+      "tags": [
+        "notion",
+        "page",
+        "wiki",
+        "notes",
+        "document"
+      ],
+      "examples": [
+        "Create a Notion page for the project retro"
+      ],
+      "parameters": [
+        {
+          "name": "parent_id",
+          "type": "string",
+          "required": true,
+          "description": "parent id"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "docs.notion_query_database",
+      "name": "notion_query_database",
+      "cluster": "docs",
+      "description": "Query a Notion database with filters and sorts.",
+      "capabilities": "Query a Notion database with filters and sorts.",
+      "side_effects": "read",
+      "tags": [
+        "notion",
+        "database",
+        "query",
+        "search",
+        "filter"
+      ],
+      "examples": [
+        "List all Notion tasks marked blocked"
+      ],
+      "parameters": [
+        {
+          "name": "database_id",
+          "type": "string",
+          "required": true,
+          "description": "database id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "docs.confluence_create_page",
+      "name": "confluence_create_page",
+      "cluster": "docs",
+      "description": "Create a Confluence wiki page in a space.",
+      "capabilities": "Create a Confluence wiki page in a space.",
+      "side_effects": "write",
+      "tags": [
+        "confluence",
+        "wiki",
+        "page",
+        "documentation",
+        "publish"
+      ],
+      "examples": [
+        "Publish the runbook to Confluence"
+      ],
+      "parameters": [
+        {
+          "name": "space_key",
+          "type": "string",
+          "required": true,
+          "description": "space key"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "docs.coda_create_doc",
+      "name": "coda_create_doc",
+      "cluster": "docs",
+      "description": "Create a new Coda doc.",
+      "capabilities": "Create a new Coda doc.",
+      "side_effects": "write",
+      "tags": [
+        "coda",
+        "doc",
+        "document",
+        "create"
+      ],
+      "examples": [
+        "Spin up a Coda doc for the sprint plan"
+      ],
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "storage.gdrive_upload_file",
+      "name": "gdrive_upload_file",
+      "cluster": "storage",
+      "description": "Upload a file to Google Drive and return a shareable link.",
+      "capabilities": "Upload a file to Google Drive and return a shareable link.",
+      "side_effects": "write",
+      "tags": [
+        "google-drive",
+        "upload",
+        "file",
+        "storage",
+        "share"
+      ],
+      "examples": [
+        "Upload the signed contract PDF to Google Drive"
+      ],
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "description": "file path"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "storage.gdrive_share_file",
+      "name": "gdrive_share_file",
+      "cluster": "storage",
+      "description": "Share a Google Drive file with a person or grant link access.",
+      "capabilities": "Share a Google Drive file with a person or grant link access.",
+      "side_effects": "write",
+      "tags": [
+        "google-drive",
+        "share",
+        "permission",
+        "access",
+        "grant"
+      ],
+      "examples": [
+        "Share the budget sheet with finance@corp.com"
+      ],
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "string",
+          "required": true,
+          "description": "file id"
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": false,
+          "description": "email"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "storage.gdrive_search_files",
+      "name": "gdrive_search_files",
+      "cluster": "storage",
+      "description": "Search Google Drive for files by name or content.",
+      "capabilities": "Search Google Drive for files by name or content.",
+      "side_effects": "read",
+      "tags": [
+        "google-drive",
+        "search",
+        "find",
+        "files",
+        "query"
+      ],
+      "examples": [
+        "Find the Q3 planning doc in Drive"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "query"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "storage.dropbox_upload_file",
+      "name": "dropbox_upload_file",
+      "cluster": "storage",
+      "description": "Upload a file to Dropbox.",
+      "capabilities": "Upload a file to Dropbox.",
+      "side_effects": "write",
+      "tags": [
+        "dropbox",
+        "upload",
+        "file",
+        "storage"
+      ],
+      "examples": [
+        "Save the export to Dropbox"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "description": "path"
+        },
+        {
+          "name": "file",
+          "type": "string",
+          "required": true,
+          "description": "file"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "storage.box_upload_file",
+      "name": "box_upload_file",
+      "cluster": "storage",
+      "description": "Upload a file to Box cloud storage.",
+      "capabilities": "Upload a file to Box cloud storage.",
+      "side_effects": "write",
+      "tags": [
+        "box",
+        "upload",
+        "file",
+        "enterprise-storage"
+      ],
+      "examples": [
+        "Upload the deck to Box"
+      ],
+      "parameters": [
+        {
+          "name": "folder_id",
+          "type": "string",
+          "required": true,
+          "description": "folder id"
+        },
+        {
+          "name": "file",
+          "type": "string",
+          "required": true,
+          "description": "file"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "storage.s3_put_object",
+      "name": "s3_put_object",
+      "cluster": "storage",
+      "description": "Upload an object to an AWS S3 bucket.",
+      "capabilities": "Upload an object to an AWS S3 bucket.",
+      "side_effects": "write",
+      "tags": [
+        "aws",
+        "s3",
+        "object",
+        "bucket",
+        "upload",
+        "blob"
+      ],
+      "examples": [
+        "Put the backup archive in the S3 bucket"
+      ],
+      "parameters": [
+        {
+          "name": "bucket",
+          "type": "string",
+          "required": true,
+          "description": "bucket"
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "description": "key"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "storage.s3_get_object",
+      "name": "s3_get_object",
+      "cluster": "storage",
+      "description": "Download an object from an AWS S3 bucket.",
+      "capabilities": "Download an object from an AWS S3 bucket.",
+      "side_effects": "read",
+      "tags": [
+        "aws",
+        "s3",
+        "object",
+        "bucket",
+        "download",
+        "get"
+      ],
+      "examples": [
+        "Fetch the config file from S3"
+      ],
+      "parameters": [
+        {
+          "name": "bucket",
+          "type": "string",
+          "required": true,
+          "description": "bucket"
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "description": "key"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "storage.s3_list_objects",
+      "name": "s3_list_objects",
+      "cluster": "storage",
+      "description": "List objects in an AWS S3 bucket with an optional prefix.",
+      "capabilities": "List objects in an AWS S3 bucket with an optional prefix.",
+      "side_effects": "read",
+      "tags": [
+        "aws",
+        "s3",
+        "list",
+        "bucket",
+        "objects"
+      ],
+      "examples": [
+        "List everything under the logs/ prefix in S3"
+      ],
+      "parameters": [
+        {
+          "name": "bucket",
+          "type": "string",
+          "required": true,
+          "description": "bucket"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "storage.gcs_upload_object",
+      "name": "gcs_upload_object",
+      "cluster": "storage",
+      "description": "Upload an object to a Google Cloud Storage bucket.",
+      "capabilities": "Upload an object to a Google Cloud Storage bucket.",
+      "side_effects": "write",
+      "tags": [
+        "gcp",
+        "gcs",
+        "object",
+        "bucket",
+        "upload",
+        "cloud-storage"
+      ],
+      "examples": [
+        "Upload the model artifact to GCS"
+      ],
+      "parameters": [
+        {
+          "name": "bucket",
+          "type": "string",
+          "required": true,
+          "description": "bucket"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "developer.github_create_pull_request",
+      "name": "github_create_pull_request",
+      "cluster": "developer",
+      "description": "Open a GitHub pull request from a head branch into a base branch.",
+      "capabilities": "Open a GitHub pull request from a head branch into a base branch.",
+      "side_effects": "write",
+      "tags": [
+        "github",
+        "pull-request",
+        "pr",
+        "code-review",
+        "git"
+      ],
+      "examples": [
+        "Open a PR from feature/login into main"
+      ],
+      "parameters": [
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "description": "repo"
+        },
+        {
+          "name": "head",
+          "type": "string",
+          "required": true,
+          "description": "head"
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "required": true,
+          "description": "base"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "developer.github_create_issue",
+      "name": "github_create_issue",
+      "cluster": "developer",
+      "description": "Create a GitHub issue in a repository.",
+      "capabilities": "Create a GitHub issue in a repository.",
+      "side_effects": "write",
+      "tags": [
+        "github",
+        "issue",
+        "bug",
+        "tracking",
+        "git"
+      ],
+      "examples": [
+        "File a GitHub issue about the flaky test"
+      ],
+      "parameters": [
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "description": "repo"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "developer.github_merge_pull_request",
+      "name": "github_merge_pull_request",
+      "cluster": "developer",
+      "description": "Merge an open GitHub pull request.",
+      "capabilities": "Merge an open GitHub pull request.",
+      "side_effects": "write",
+      "tags": [
+        "github",
+        "merge",
+        "pr",
+        "pull-request",
+        "git"
+      ],
+      "examples": [
+        "Merge PR #245 into main"
+      ],
+      "parameters": [
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "description": "repo"
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "required": true,
+          "description": "number"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "developer.github_list_commits",
+      "name": "github_list_commits",
+      "cluster": "developer",
+      "description": "List recent commits on a GitHub branch.",
+      "capabilities": "List recent commits on a GitHub branch.",
+      "side_effects": "read",
+      "tags": [
+        "github",
+        "commits",
+        "git",
+        "history",
+        "list"
+      ],
+      "examples": [
+        "Show the last 10 commits on main"
+      ],
+      "parameters": [
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "description": "repo"
+        },
+        {
+          "name": "branch",
+          "type": "string",
+          "required": false,
+          "description": "branch"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "developer.gitlab_create_merge_request",
+      "name": "gitlab_create_merge_request",
+      "cluster": "developer",
+      "description": "Open a GitLab merge request.",
+      "capabilities": "Open a GitLab merge request.",
+      "side_effects": "write",
+      "tags": [
+        "gitlab",
+        "merge-request",
+        "mr",
+        "code-review",
+        "git"
+      ],
+      "examples": [
+        "Open a GitLab MR for the hotfix"
+      ],
+      "parameters": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "description": "project id"
+        },
+        {
+          "name": "source_branch",
+          "type": "string",
+          "required": true,
+          "description": "source branch"
+        },
+        {
+          "name": "target_branch",
+          "type": "string",
+          "required": true,
+          "description": "target branch"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "developer.bitbucket_create_pull_request",
+      "name": "bitbucket_create_pull_request",
+      "cluster": "developer",
+      "description": "Open a Bitbucket pull request.",
+      "capabilities": "Open a Bitbucket pull request.",
+      "side_effects": "write",
+      "tags": [
+        "bitbucket",
+        "pull-request",
+        "pr",
+        "code-review",
+        "git"
+      ],
+      "examples": [
+        "Create a Bitbucket PR for the refactor"
+      ],
+      "parameters": [
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "description": "repo"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "description": "source"
+        },
+        {
+          "name": "dest",
+          "type": "string",
+          "required": true,
+          "description": "dest"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "cicd.jenkins_trigger_build",
+      "name": "jenkins_trigger_build",
+      "cluster": "cicd",
+      "description": "Trigger a Jenkins job build.",
+      "capabilities": "Trigger a Jenkins job build.",
+      "side_effects": "write",
+      "tags": [
+        "jenkins",
+        "build",
+        "ci",
+        "pipeline",
+        "trigger"
+      ],
+      "examples": [
+        "Kick off the nightly Jenkins build"
+      ],
+      "parameters": [
+        {
+          "name": "job",
+          "type": "string",
+          "required": true,
+          "description": "job"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "cicd.circleci_trigger_pipeline",
+      "name": "circleci_trigger_pipeline",
+      "cluster": "cicd",
+      "description": "Trigger a CircleCI pipeline for a project.",
+      "capabilities": "Trigger a CircleCI pipeline for a project.",
+      "side_effects": "write",
+      "tags": [
+        "circleci",
+        "pipeline",
+        "ci",
+        "trigger",
+        "build"
+      ],
+      "examples": [
+        "Run the CircleCI pipeline on the release branch"
+      ],
+      "parameters": [
+        {
+          "name": "project_slug",
+          "type": "string",
+          "required": true,
+          "description": "project slug"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "cicd.github_actions_dispatch_workflow",
+      "name": "github_actions_dispatch_workflow",
+      "cluster": "cicd",
+      "description": "Dispatch a GitHub Actions workflow run.",
+      "capabilities": "Dispatch a GitHub Actions workflow run.",
+      "side_effects": "write",
+      "tags": [
+        "github-actions",
+        "workflow",
+        "ci",
+        "dispatch",
+        "deploy"
+      ],
+      "examples": [
+        "Trigger the deploy workflow on GitHub Actions"
+      ],
+      "parameters": [
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "description": "repo"
+        },
+        {
+          "name": "workflow_id",
+          "type": "string",
+          "required": true,
+          "description": "workflow id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "cicd.argocd_sync_application",
+      "name": "argocd_sync_application",
+      "cluster": "cicd",
+      "description": "Sync an Argo CD application to its target Git state.",
+      "capabilities": "Sync an Argo CD application to its target Git state.",
+      "side_effects": "write",
+      "tags": [
+        "argocd",
+        "gitops",
+        "sync",
+        "deploy",
+        "kubernetes"
+      ],
+      "examples": [
+        "Sync the payments app in Argo CD"
+      ],
+      "parameters": [
+        {
+          "name": "app_name",
+          "type": "string",
+          "required": true,
+          "description": "app name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "infra.aws_ec2_start_instance",
+      "name": "aws_ec2_start_instance",
+      "cluster": "infra",
+      "description": "Start a stopped AWS EC2 instance.",
+      "capabilities": "Start a stopped AWS EC2 instance.",
+      "side_effects": "write",
+      "tags": [
+        "aws",
+        "ec2",
+        "start",
+        "instance",
+        "compute"
+      ],
+      "examples": [
+        "Start the staging EC2 box"
+      ],
+      "parameters": [
+        {
+          "name": "instance_id",
+          "type": "string",
+          "required": true,
+          "description": "instance id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "infra.aws_ec2_stop_instance",
+      "name": "aws_ec2_stop_instance",
+      "cluster": "infra",
+      "description": "Stop a running AWS EC2 instance.",
+      "capabilities": "Stop a running AWS EC2 instance.",
+      "side_effects": "write",
+      "tags": [
+        "aws",
+        "ec2",
+        "stop",
+        "instance",
+        "compute"
+      ],
+      "examples": [
+        "Stop the staging server instance i-0abc"
+      ],
+      "parameters": [
+        {
+          "name": "instance_id",
+          "type": "string",
+          "required": true,
+          "description": "instance id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "infra.aws_ec2_describe_instances",
+      "name": "aws_ec2_describe_instances",
+      "cluster": "infra",
+      "description": "Describe AWS EC2 instances and their state.",
+      "capabilities": "Describe AWS EC2 instances and their state.",
+      "side_effects": "read",
+      "tags": [
+        "aws",
+        "ec2",
+        "describe",
+        "list",
+        "instances",
+        "status"
+      ],
+      "examples": [
+        "What EC2 instances are running in us-east-1?"
+      ],
+      "parameters": [
+        {
+          "name": "filters",
+          "type": "string",
+          "required": false,
+          "description": "filters"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "infra.aws_lambda_invoke",
+      "name": "aws_lambda_invoke",
+      "cluster": "infra",
+      "description": "Invoke an AWS Lambda function.",
+      "capabilities": "Invoke an AWS Lambda function.",
+      "side_effects": "write",
+      "tags": [
+        "aws",
+        "lambda",
+        "invoke",
+        "serverless",
+        "function"
+      ],
+      "examples": [
+        "Invoke the thumbnail-generator Lambda"
+      ],
+      "parameters": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "required": true,
+          "description": "function name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "infra.gcp_compute_start_instance",
+      "name": "gcp_compute_start_instance",
+      "cluster": "infra",
+      "description": "Start a Google Cloud Compute Engine VM.",
+      "capabilities": "Start a Google Cloud Compute Engine VM.",
+      "side_effects": "write",
+      "tags": [
+        "gcp",
+        "compute-engine",
+        "start",
+        "vm",
+        "instance"
+      ],
+      "examples": [
+        "Start the GCP training VM"
+      ],
+      "parameters": [
+        {
+          "name": "instance",
+          "type": "string",
+          "required": true,
+          "description": "instance"
+        },
+        {
+          "name": "zone",
+          "type": "string",
+          "required": true,
+          "description": "zone"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "infra.azure_vm_start",
+      "name": "azure_vm_start",
+      "cluster": "infra",
+      "description": "Start a Microsoft Azure virtual machine.",
+      "capabilities": "Start a Microsoft Azure virtual machine.",
+      "side_effects": "write",
+      "tags": [
+        "azure",
+        "vm",
+        "start",
+        "virtual-machine",
+        "compute"
+      ],
+      "examples": [
+        "Start the Azure build agent VM"
+      ],
+      "parameters": [
+        {
+          "name": "vm_name",
+          "type": "string",
+          "required": true,
+          "description": "vm name"
+        },
+        {
+          "name": "resource_group",
+          "type": "string",
+          "required": true,
+          "description": "resource group"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "infra.k8s_scale_deployment",
+      "name": "k8s_scale_deployment",
+      "cluster": "infra",
+      "description": "Scale a Kubernetes deployment to N replicas.",
+      "capabilities": "Scale a Kubernetes deployment to N replicas.",
+      "side_effects": "write",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "scale",
+        "deployment",
+        "replicas"
+      ],
+      "examples": [
+        "Scale the web deployment to 5 replicas"
+      ],
+      "parameters": [
+        {
+          "name": "deployment",
+          "type": "string",
+          "required": true,
+          "description": "deployment"
+        },
+        {
+          "name": "replicas",
+          "type": "string",
+          "required": true,
+          "description": "replicas"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "infra.k8s_get_pods",
+      "name": "k8s_get_pods",
+      "cluster": "infra",
+      "description": "List Kubernetes pods in a namespace with their status.",
+      "capabilities": "List Kubernetes pods in a namespace with their status.",
+      "side_effects": "read",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "pods",
+        "list",
+        "status"
+      ],
+      "examples": [
+        "Show the pods in the payments namespace"
+      ],
+      "parameters": [
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": true,
+          "description": "namespace"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "infra.terraform_apply",
+      "name": "terraform_apply",
+      "cluster": "infra",
+      "description": "Apply a Terraform plan to provision infrastructure.",
+      "capabilities": "Apply a Terraform plan to provision infrastructure.",
+      "side_effects": "write",
+      "tags": [
+        "terraform",
+        "iac",
+        "apply",
+        "provision",
+        "infrastructure"
+      ],
+      "examples": [
+        "Apply the Terraform plan for the new VPC"
+      ],
+      "parameters": [
+        {
+          "name": "workspace",
+          "type": "string",
+          "required": true,
+          "description": "workspace"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "infra.docker_container_logs",
+      "name": "docker_container_logs",
+      "cluster": "infra",
+      "description": "Fetch recent logs from a Docker container.",
+      "capabilities": "Fetch recent logs from a Docker container.",
+      "side_effects": "read",
+      "tags": [
+        "docker",
+        "logs",
+        "container",
+        "debug",
+        "tail"
+      ],
+      "examples": [
+        "Get the last 50 error log lines from the web-server container"
+      ],
+      "parameters": [
+        {
+          "name": "container",
+          "type": "string",
+          "required": true,
+          "description": "container"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "observability.datadog_query_metrics",
+      "name": "datadog_query_metrics",
+      "cluster": "observability",
+      "description": "Query time-series metrics from Datadog.",
+      "capabilities": "Query time-series metrics from Datadog.",
+      "side_effects": "read",
+      "tags": [
+        "datadog",
+        "metrics",
+        "monitoring",
+        "query",
+        "timeseries"
+      ],
+      "examples": [
+        "Query CPU usage for the api service over the last hour"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "query"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "observability.datadog_create_monitor",
+      "name": "datadog_create_monitor",
+      "cluster": "observability",
+      "description": "Create a Datadog monitor/alert.",
+      "capabilities": "Create a Datadog monitor/alert.",
+      "side_effects": "write",
+      "tags": [
+        "datadog",
+        "monitor",
+        "alert",
+        "threshold",
+        "create"
+      ],
+      "examples": [
+        "Alert if error rate exceeds 5%"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "name"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "query"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "observability.grafana_query_dashboard",
+      "name": "grafana_query_dashboard",
+      "cluster": "observability",
+      "description": "Query a Grafana dashboard panel.",
+      "capabilities": "Query a Grafana dashboard panel.",
+      "side_effects": "read",
+      "tags": [
+        "grafana",
+        "dashboard",
+        "query",
+        "metrics",
+        "panel"
+      ],
+      "examples": [
+        "Pull the latency panel from the Grafana dashboard"
+      ],
+      "parameters": [
+        {
+          "name": "dashboard_uid",
+          "type": "string",
+          "required": true,
+          "description": "dashboard uid"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "observability.prometheus_query",
+      "name": "prometheus_query",
+      "cluster": "observability",
+      "description": "Run a PromQL query against Prometheus.",
+      "capabilities": "Run a PromQL query against Prometheus.",
+      "side_effects": "read",
+      "tags": [
+        "prometheus",
+        "promql",
+        "metrics",
+        "query",
+        "monitoring"
+      ],
+      "examples": [
+        "Query request rate with PromQL"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "query"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "observability.pagerduty_create_incident",
+      "name": "pagerduty_create_incident",
+      "cluster": "observability",
+      "description": "Create a PagerDuty incident and page on-call.",
+      "capabilities": "Create a PagerDuty incident and page on-call.",
+      "side_effects": "write",
+      "tags": [
+        "pagerduty",
+        "incident",
+        "oncall",
+        "page",
+        "alert",
+        "outage"
+      ],
+      "examples": [
+        "Page on-call \u2014 payments API is down"
+      ],
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        },
+        {
+          "name": "service_id",
+          "type": "string",
+          "required": true,
+          "description": "service id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "observability.pagerduty_acknowledge_incident",
+      "name": "pagerduty_acknowledge_incident",
+      "cluster": "observability",
+      "description": "Acknowledge an active PagerDuty incident.",
+      "capabilities": "Acknowledge an active PagerDuty incident.",
+      "side_effects": "write",
+      "tags": [
+        "pagerduty",
+        "acknowledge",
+        "incident",
+        "oncall"
+      ],
+      "examples": [
+        "Ack the current PagerDuty incident"
+      ],
+      "parameters": [
+        {
+          "name": "incident_id",
+          "type": "string",
+          "required": true,
+          "description": "incident id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "observability.sentry_list_issues",
+      "name": "sentry_list_issues",
+      "cluster": "observability",
+      "description": "List error issues from Sentry for a project.",
+      "capabilities": "List error issues from Sentry for a project.",
+      "side_effects": "read",
+      "tags": [
+        "sentry",
+        "errors",
+        "issues",
+        "exceptions",
+        "list",
+        "debug"
+      ],
+      "examples": [
+        "Show the top Sentry errors for the web app"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "description": "project"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "observability.splunk_search",
+      "name": "splunk_search",
+      "cluster": "observability",
+      "description": "Run a search query against Splunk logs.",
+      "capabilities": "Run a search query against Splunk logs.",
+      "side_effects": "read",
+      "tags": [
+        "splunk",
+        "logs",
+        "search",
+        "query",
+        "siem"
+      ],
+      "examples": [
+        "Search Splunk for failed logins in the last hour"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "query"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "crm.salesforce_create_lead",
+      "name": "salesforce_create_lead",
+      "cluster": "crm",
+      "description": "Create a new lead record in Salesforce.",
+      "capabilities": "Create a new lead record in Salesforce.",
+      "side_effects": "write",
+      "tags": [
+        "salesforce",
+        "crm",
+        "lead",
+        "sales",
+        "pipeline"
+      ],
+      "examples": [
+        "Add a new Salesforce lead for Acme Corp"
+      ],
+      "parameters": [
+        {
+          "name": "last_name",
+          "type": "string",
+          "required": true,
+          "description": "last name"
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "required": true,
+          "description": "company"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "crm.salesforce_update_opportunity",
+      "name": "salesforce_update_opportunity",
+      "cluster": "crm",
+      "description": "Update a Salesforce opportunity (stage, amount, close date).",
+      "capabilities": "Update a Salesforce opportunity (stage, amount, close date).",
+      "side_effects": "write",
+      "tags": [
+        "salesforce",
+        "crm",
+        "opportunity",
+        "deal",
+        "update",
+        "sales"
+      ],
+      "examples": [
+        "Move the Acme opportunity to Closed Won"
+      ],
+      "parameters": [
+        {
+          "name": "opportunity_id",
+          "type": "string",
+          "required": true,
+          "description": "opportunity id"
+        },
+        {
+          "name": "stage",
+          "type": "string",
+          "required": false,
+          "description": "stage"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "crm.salesforce_run_soql",
+      "name": "salesforce_run_soql",
+      "cluster": "crm",
+      "description": "Run a SOQL query against Salesforce.",
+      "capabilities": "Run a SOQL query against Salesforce.",
+      "side_effects": "read",
+      "tags": [
+        "salesforce",
+        "soql",
+        "query",
+        "crm",
+        "search",
+        "report"
+      ],
+      "examples": [
+        "Query all open opportunities over $50k"
+      ],
+      "parameters": [
+        {
+          "name": "soql",
+          "type": "string",
+          "required": true,
+          "description": "soql"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "crm.hubspot_create_contact",
+      "name": "hubspot_create_contact",
+      "cluster": "crm",
+      "description": "Create a contact in HubSpot CRM.",
+      "capabilities": "Create a contact in HubSpot CRM.",
+      "side_effects": "write",
+      "tags": [
+        "hubspot",
+        "crm",
+        "contact",
+        "marketing",
+        "lead"
+      ],
+      "examples": [
+        "Add jane@acme.com as a HubSpot contact"
+      ],
+      "parameters": [
+        {
+          "name": "email",
+          "type": "string",
+          "required": true,
+          "description": "email"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "crm.hubspot_create_deal",
+      "name": "hubspot_create_deal",
+      "cluster": "crm",
+      "description": "Create a deal in HubSpot.",
+      "capabilities": "Create a deal in HubSpot.",
+      "side_effects": "write",
+      "tags": [
+        "hubspot",
+        "crm",
+        "deal",
+        "sales",
+        "pipeline"
+      ],
+      "examples": [
+        "Create a HubSpot deal for the Acme renewal"
+      ],
+      "parameters": [
+        {
+          "name": "deal_name",
+          "type": "string",
+          "required": true,
+          "description": "deal name"
+        },
+        {
+          "name": "amount",
+          "type": "string",
+          "required": false,
+          "description": "amount"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "crm.pipedrive_create_deal",
+      "name": "pipedrive_create_deal",
+      "cluster": "crm",
+      "description": "Create a deal in Pipedrive CRM.",
+      "capabilities": "Create a deal in Pipedrive CRM.",
+      "side_effects": "write",
+      "tags": [
+        "pipedrive",
+        "crm",
+        "deal",
+        "sales",
+        "pipeline"
+      ],
+      "examples": [
+        "Add a Pipedrive deal for the new prospect"
+      ],
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "title"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "value"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "support.zendesk_create_ticket",
+      "name": "zendesk_create_ticket",
+      "cluster": "support",
+      "description": "Create a customer support ticket in Zendesk.",
+      "capabilities": "Create a customer support ticket in Zendesk.",
+      "side_effects": "write",
+      "tags": [
+        "zendesk",
+        "support",
+        "ticket",
+        "customer",
+        "helpdesk"
+      ],
+      "examples": [
+        "Open a Zendesk ticket for the billing complaint"
+      ],
+      "parameters": [
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": "subject"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "description": "description"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "support.zendesk_update_ticket",
+      "name": "zendesk_update_ticket",
+      "cluster": "support",
+      "description": "Update or comment on a Zendesk ticket.",
+      "capabilities": "Update or comment on a Zendesk ticket.",
+      "side_effects": "write",
+      "tags": [
+        "zendesk",
+        "support",
+        "ticket",
+        "update",
+        "comment"
+      ],
+      "examples": [
+        "Add an internal note to the Zendesk ticket"
+      ],
+      "parameters": [
+        {
+          "name": "ticket_id",
+          "type": "string",
+          "required": true,
+          "description": "ticket id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "support.freshdesk_create_ticket",
+      "name": "freshdesk_create_ticket",
+      "cluster": "support",
+      "description": "Create a support ticket in Freshdesk.",
+      "capabilities": "Create a support ticket in Freshdesk.",
+      "side_effects": "write",
+      "tags": [
+        "freshdesk",
+        "support",
+        "ticket",
+        "helpdesk",
+        "customer"
+      ],
+      "examples": [
+        "Log a Freshdesk ticket for the outage report"
+      ],
+      "parameters": [
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": "subject"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "description": "description"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "support.intercom_send_message",
+      "name": "intercom_send_message",
+      "cluster": "support",
+      "description": "Send a message to a customer via Intercom.",
+      "capabilities": "Send a message to a customer via Intercom.",
+      "side_effects": "write",
+      "tags": [
+        "intercom",
+        "message",
+        "customer",
+        "chat",
+        "support"
+      ],
+      "examples": [
+        "Send the customer an Intercom message about the fix"
+      ],
+      "parameters": [
+        {
+          "name": "user_id",
+          "type": "string",
+          "required": true,
+          "description": "user id"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "description": "body"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "support.servicenow_create_incident",
+      "name": "servicenow_create_incident",
+      "cluster": "support",
+      "description": "Create an incident record in ServiceNow.",
+      "capabilities": "Create an incident record in ServiceNow.",
+      "side_effects": "write",
+      "tags": [
+        "servicenow",
+        "incident",
+        "itsm",
+        "ticket",
+        "support"
+      ],
+      "examples": [
+        "Raise a ServiceNow incident for the network outage"
+      ],
+      "parameters": [
+        {
+          "name": "short_description",
+          "type": "string",
+          "required": true,
+          "description": "short description"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "payments.stripe_create_charge",
+      "name": "stripe_create_charge",
+      "cluster": "payments",
+      "description": "Create a charge (payment) in Stripe.",
+      "capabilities": "Create a charge (payment) in Stripe.",
+      "side_effects": "write",
+      "tags": [
+        "stripe",
+        "payment",
+        "charge",
+        "billing",
+        "card"
+      ],
+      "examples": [
+        "Charge the customer $49 via Stripe"
+      ],
+      "parameters": [
+        {
+          "name": "amount",
+          "type": "string",
+          "required": true,
+          "description": "amount"
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": true,
+          "description": "currency"
+        },
+        {
+          "name": "customer",
+          "type": "string",
+          "required": true,
+          "description": "customer"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "payments.stripe_retrieve_invoice",
+      "name": "stripe_retrieve_invoice",
+      "cluster": "payments",
+      "description": "Retrieve an invoice by id from Stripe.",
+      "capabilities": "Retrieve an invoice by id from Stripe.",
+      "side_effects": "read",
+      "tags": [
+        "stripe",
+        "invoice",
+        "billing",
+        "retrieve",
+        "payment"
+      ],
+      "examples": [
+        "Find the status of invoice inv_00912 in Stripe"
+      ],
+      "parameters": [
+        {
+          "name": "invoice_id",
+          "type": "string",
+          "required": true,
+          "description": "invoice id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "payments.stripe_create_refund",
+      "name": "stripe_create_refund",
+      "cluster": "payments",
+      "description": "Issue a refund for a Stripe charge.",
+      "capabilities": "Issue a refund for a Stripe charge.",
+      "side_effects": "write",
+      "tags": [
+        "stripe",
+        "refund",
+        "chargeback",
+        "payment",
+        "reverse"
+      ],
+      "examples": [
+        "Refund the customer's last Stripe payment"
+      ],
+      "parameters": [
+        {
+          "name": "charge_id",
+          "type": "string",
+          "required": true,
+          "description": "charge id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "payments.stripe_create_customer",
+      "name": "stripe_create_customer",
+      "cluster": "payments",
+      "description": "Create a customer object in Stripe.",
+      "capabilities": "Create a customer object in Stripe.",
+      "side_effects": "write",
+      "tags": [
+        "stripe",
+        "customer",
+        "billing",
+        "create",
+        "payment"
+      ],
+      "examples": [
+        "Create a Stripe customer for the new account"
+      ],
+      "parameters": [
+        {
+          "name": "email",
+          "type": "string",
+          "required": true,
+          "description": "email"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "payments.paypal_create_payout",
+      "name": "paypal_create_payout",
+      "cluster": "payments",
+      "description": "Send a payout to a recipient via PayPal.",
+      "capabilities": "Send a payout to a recipient via PayPal.",
+      "side_effects": "write",
+      "tags": [
+        "paypal",
+        "payout",
+        "payment",
+        "send-money",
+        "transfer"
+      ],
+      "examples": [
+        "Pay the contractor via PayPal"
+      ],
+      "parameters": [
+        {
+          "name": "recipient",
+          "type": "string",
+          "required": true,
+          "description": "recipient"
+        },
+        {
+          "name": "amount",
+          "type": "string",
+          "required": true,
+          "description": "amount"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "payments.quickbooks_create_invoice",
+      "name": "quickbooks_create_invoice",
+      "cluster": "payments",
+      "description": "Create an invoice in QuickBooks.",
+      "capabilities": "Create an invoice in QuickBooks.",
+      "side_effects": "write",
+      "tags": [
+        "quickbooks",
+        "invoice",
+        "accounting",
+        "billing",
+        "create"
+      ],
+      "examples": [
+        "Create a QuickBooks invoice for the consulting work"
+      ],
+      "parameters": [
+        {
+          "name": "customer",
+          "type": "string",
+          "required": true,
+          "description": "customer"
+        },
+        {
+          "name": "amount",
+          "type": "string",
+          "required": true,
+          "description": "amount"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "payments.plaid_get_account_balance",
+      "name": "plaid_get_account_balance",
+      "cluster": "payments",
+      "description": "Fetch bank account balances via Plaid.",
+      "capabilities": "Fetch bank account balances via Plaid.",
+      "side_effects": "read",
+      "tags": [
+        "plaid",
+        "bank",
+        "balance",
+        "account",
+        "fintech"
+      ],
+      "examples": [
+        "Check the linked bank account balance"
+      ],
+      "parameters": [
+        {
+          "name": "access_token",
+          "type": "string",
+          "required": true,
+          "description": "access token"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "hr.workday_create_worker",
+      "name": "workday_create_worker",
+      "cluster": "hr",
+      "description": "Create a worker/employee record in Workday.",
+      "capabilities": "Create a worker/employee record in Workday.",
+      "side_effects": "write",
+      "tags": [
+        "workday",
+        "hr",
+        "employee",
+        "worker",
+        "onboard"
+      ],
+      "examples": [
+        "Onboard the new hire in Workday"
+      ],
+      "parameters": [
+        {
+          "name": "first_name",
+          "type": "string",
+          "required": true,
+          "description": "first name"
+        },
+        {
+          "name": "last_name",
+          "type": "string",
+          "required": true,
+          "description": "last name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "hr.bamboohr_add_employee",
+      "name": "bamboohr_add_employee",
+      "cluster": "hr",
+      "description": "Add an employee record in BambooHR.",
+      "capabilities": "Add an employee record in BambooHR.",
+      "side_effects": "write",
+      "tags": [
+        "bamboohr",
+        "hr",
+        "employee",
+        "add",
+        "onboard"
+      ],
+      "examples": [
+        "Add the intern to BambooHR"
+      ],
+      "parameters": [
+        {
+          "name": "first_name",
+          "type": "string",
+          "required": true,
+          "description": "first name"
+        },
+        {
+          "name": "last_name",
+          "type": "string",
+          "required": true,
+          "description": "last name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "hr.greenhouse_create_candidate",
+      "name": "greenhouse_create_candidate",
+      "cluster": "hr",
+      "description": "Create a candidate in Greenhouse ATS.",
+      "capabilities": "Create a candidate in Greenhouse ATS.",
+      "side_effects": "write",
+      "tags": [
+        "greenhouse",
+        "ats",
+        "candidate",
+        "recruiting",
+        "hiring"
+      ],
+      "examples": [
+        "Add the applicant to Greenhouse"
+      ],
+      "parameters": [
+        {
+          "name": "first_name",
+          "type": "string",
+          "required": true,
+          "description": "first name"
+        },
+        {
+          "name": "last_name",
+          "type": "string",
+          "required": true,
+          "description": "last name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "hr.gusto_run_payroll",
+      "name": "gusto_run_payroll",
+      "cluster": "hr",
+      "description": "Run payroll for a pay period in Gusto.",
+      "capabilities": "Run payroll for a pay period in Gusto.",
+      "side_effects": "write",
+      "tags": [
+        "gusto",
+        "payroll",
+        "hr",
+        "pay",
+        "salary"
+      ],
+      "examples": [
+        "Run this month's payroll in Gusto"
+      ],
+      "parameters": [
+        {
+          "name": "pay_period",
+          "type": "string",
+          "required": true,
+          "description": "pay period"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "hr.lever_create_opportunity",
+      "name": "lever_create_opportunity",
+      "cluster": "hr",
+      "description": "Create a candidate opportunity in Lever.",
+      "capabilities": "Create a candidate opportunity in Lever.",
+      "side_effects": "write",
+      "tags": [
+        "lever",
+        "ats",
+        "candidate",
+        "recruiting",
+        "opportunity"
+      ],
+      "examples": [
+        "Add the referral to Lever"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "marketing.mailchimp_add_subscriber",
+      "name": "mailchimp_add_subscriber",
+      "cluster": "marketing",
+      "description": "Add a subscriber to a Mailchimp audience.",
+      "capabilities": "Add a subscriber to a Mailchimp audience.",
+      "side_effects": "write",
+      "tags": [
+        "mailchimp",
+        "subscriber",
+        "email-list",
+        "audience",
+        "marketing"
+      ],
+      "examples": [
+        "Add the new signup to the Mailchimp newsletter list"
+      ],
+      "parameters": [
+        {
+          "name": "list_id",
+          "type": "string",
+          "required": true,
+          "description": "list id"
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": true,
+          "description": "email"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "marketing.mailchimp_send_campaign",
+      "name": "mailchimp_send_campaign",
+      "cluster": "marketing",
+      "description": "Send or schedule a Mailchimp email campaign.",
+      "capabilities": "Send or schedule a Mailchimp email campaign.",
+      "side_effects": "write",
+      "tags": [
+        "mailchimp",
+        "campaign",
+        "email",
+        "newsletter",
+        "send"
+      ],
+      "examples": [
+        "Send the product-launch campaign"
+      ],
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "type": "string",
+          "required": true,
+          "description": "campaign id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "marketing.google_ads_create_campaign",
+      "name": "google_ads_create_campaign",
+      "cluster": "marketing",
+      "description": "Create a Google Ads campaign.",
+      "capabilities": "Create a Google Ads campaign.",
+      "side_effects": "write",
+      "tags": [
+        "google-ads",
+        "ads",
+        "campaign",
+        "ppc",
+        "marketing"
+      ],
+      "examples": [
+        "Launch a Google Ads campaign for the sale"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "name"
+        },
+        {
+          "name": "budget",
+          "type": "string",
+          "required": true,
+          "description": "budget"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "marketing.facebook_ads_create_campaign",
+      "name": "facebook_ads_create_campaign",
+      "cluster": "marketing",
+      "description": "Create a Facebook Ads campaign.",
+      "capabilities": "Create a Facebook Ads campaign.",
+      "side_effects": "write",
+      "tags": [
+        "facebook-ads",
+        "meta",
+        "ads",
+        "campaign",
+        "marketing"
+      ],
+      "examples": [
+        "Set up a Facebook Ads campaign for retargeting"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "name"
+        },
+        {
+          "name": "objective",
+          "type": "string",
+          "required": true,
+          "description": "objective"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "marketing.buffer_schedule_post",
+      "name": "buffer_schedule_post",
+      "cluster": "marketing",
+      "description": "Schedule a social media post via Buffer.",
+      "capabilities": "Schedule a social media post via Buffer.",
+      "side_effects": "write",
+      "tags": [
+        "buffer",
+        "social",
+        "schedule",
+        "post",
+        "marketing"
+      ],
+      "examples": [
+        "Schedule the announcement tweet for 9am"
+      ],
+      "parameters": [
+        {
+          "name": "profile_id",
+          "type": "string",
+          "required": true,
+          "description": "profile id"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "text"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "analytics.bigquery_run_query",
+      "name": "bigquery_run_query",
+      "cluster": "analytics",
+      "description": "Run a SQL query on Google BigQuery.",
+      "capabilities": "Run a SQL query on Google BigQuery.",
+      "side_effects": "read",
+      "tags": [
+        "bigquery",
+        "sql",
+        "query",
+        "warehouse",
+        "analytics",
+        "gcp"
+      ],
+      "examples": [
+        "Query total signups per day in BigQuery"
+      ],
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "string",
+          "required": true,
+          "description": "sql"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "analytics.snowflake_run_query",
+      "name": "snowflake_run_query",
+      "cluster": "analytics",
+      "description": "Run a SQL query on Snowflake.",
+      "capabilities": "Run a SQL query on Snowflake.",
+      "side_effects": "read",
+      "tags": [
+        "snowflake",
+        "sql",
+        "query",
+        "warehouse",
+        "analytics"
+      ],
+      "examples": [
+        "Run the revenue-by-region query in Snowflake"
+      ],
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "string",
+          "required": true,
+          "description": "sql"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "analytics.looker_run_look",
+      "name": "looker_run_look",
+      "cluster": "analytics",
+      "description": "Run a saved Look in Looker and return results.",
+      "capabilities": "Run a saved Look in Looker and return results.",
+      "side_effects": "read",
+      "tags": [
+        "looker",
+        "bi",
+        "look",
+        "report",
+        "dashboard"
+      ],
+      "examples": [
+        "Pull the weekly active users Look"
+      ],
+      "parameters": [
+        {
+          "name": "look_id",
+          "type": "string",
+          "required": true,
+          "description": "look id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "analytics.tableau_refresh_extract",
+      "name": "tableau_refresh_extract",
+      "cluster": "analytics",
+      "description": "Refresh a Tableau data extract.",
+      "capabilities": "Refresh a Tableau data extract.",
+      "side_effects": "write",
+      "tags": [
+        "tableau",
+        "bi",
+        "extract",
+        "refresh",
+        "dashboard"
+      ],
+      "examples": [
+        "Refresh the sales dashboard extract in Tableau"
+      ],
+      "parameters": [
+        {
+          "name": "datasource_id",
+          "type": "string",
+          "required": true,
+          "description": "datasource id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "analytics.segment_track_event",
+      "name": "segment_track_event",
+      "cluster": "analytics",
+      "description": "Send a tracking event to Segment.",
+      "capabilities": "Send a tracking event to Segment.",
+      "side_effects": "write",
+      "tags": [
+        "segment",
+        "analytics",
+        "event",
+        "track",
+        "cdp"
+      ],
+      "examples": [
+        "Track a signup event in Segment"
+      ],
+      "parameters": [
+        {
+          "name": "event",
+          "type": "string",
+          "required": true,
+          "description": "event"
+        },
+        {
+          "name": "user_id",
+          "type": "string",
+          "required": true,
+          "description": "user id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "analytics.amplitude_query_chart",
+      "name": "amplitude_query_chart",
+      "cluster": "analytics",
+      "description": "Query an Amplitude chart for product analytics.",
+      "capabilities": "Query an Amplitude chart for product analytics.",
+      "side_effects": "read",
+      "tags": [
+        "amplitude",
+        "product-analytics",
+        "query",
+        "funnel",
+        "retention"
+      ],
+      "examples": [
+        "Get the onboarding funnel from Amplitude"
+      ],
+      "parameters": [
+        {
+          "name": "chart_id",
+          "type": "string",
+          "required": true,
+          "description": "chart id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "analytics.mixpanel_export_events",
+      "name": "mixpanel_export_events",
+      "cluster": "analytics",
+      "description": "Export raw events from Mixpanel.",
+      "capabilities": "Export raw events from Mixpanel.",
+      "side_effects": "read",
+      "tags": [
+        "mixpanel",
+        "analytics",
+        "events",
+        "export",
+        "product"
+      ],
+      "examples": [
+        "Export last week's events from Mixpanel"
+      ],
+      "parameters": [
+        {
+          "name": "from_date",
+          "type": "string",
+          "required": true,
+          "description": "from date"
+        },
+        {
+          "name": "to_date",
+          "type": "string",
+          "required": true,
+          "description": "to date"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "analytics.databricks_run_job",
+      "name": "databricks_run_job",
+      "cluster": "analytics",
+      "description": "Run a Databricks job/notebook.",
+      "capabilities": "Run a Databricks job/notebook.",
+      "side_effects": "write",
+      "tags": [
+        "databricks",
+        "spark",
+        "job",
+        "notebook",
+        "data",
+        "etl"
+      ],
+      "examples": [
+        "Kick off the nightly ETL job in Databricks"
+      ],
+      "parameters": [
+        {
+          "name": "job_id",
+          "type": "string",
+          "required": true,
+          "description": "job id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "analytics.generate_chart_image",
+      "name": "generate_chart_image",
+      "cluster": "analytics",
+      "description": "Generate a downloadable chart image (PNG/SVG) from data.",
+      "capabilities": "Generate a downloadable chart image (PNG/SVG) from data.",
+      "side_effects": "write",
+      "tags": [
+        "chart",
+        "graph",
+        "plot",
+        "image",
+        "visualization",
+        "png"
+      ],
+      "examples": [
+        "Make a bar chart of monthly revenue and give me the image"
+      ],
+      "parameters": [
+        {
+          "name": "data",
+          "type": "string",
+          "required": true,
+          "description": "data"
+        },
+        {
+          "name": "chart_type",
+          "type": "string",
+          "required": false,
+          "description": "chart type"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "analytics.export_data_to_csv",
+      "name": "export_data_to_csv",
+      "cluster": "analytics",
+      "description": "Export a dataset or query result to a CSV file.",
+      "capabilities": "Export a dataset or query result to a CSV file.",
+      "side_effects": "write",
+      "tags": [
+        "csv",
+        "export",
+        "data",
+        "download",
+        "spreadsheet"
+      ],
+      "examples": [
+        "Export the results as a CSV"
+      ],
+      "parameters": [
+        {
+          "name": "data",
+          "type": "string",
+          "required": true,
+          "description": "data"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "analytics.export_data_to_excel",
+      "name": "export_data_to_excel",
+      "cluster": "analytics",
+      "description": "Export a dataset to an Excel (.xlsx) workbook.",
+      "capabilities": "Export a dataset to an Excel (.xlsx) workbook.",
+      "side_effects": "write",
+      "tags": [
+        "excel",
+        "xlsx",
+        "export",
+        "spreadsheet",
+        "workbook"
+      ],
+      "examples": [
+        "Dump the report into an Excel file"
+      ],
+      "parameters": [
+        {
+          "name": "data",
+          "type": "string",
+          "required": true,
+          "description": "data"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "esign.docusign_send_envelope",
+      "name": "docusign_send_envelope",
+      "cluster": "esign",
+      "description": "Send a document for e-signature via DocuSign.",
+      "capabilities": "Send a document for e-signature via DocuSign.",
+      "side_effects": "write",
+      "tags": [
+        "docusign",
+        "e-signature",
+        "sign",
+        "contract",
+        "agreement"
+      ],
+      "examples": [
+        "Send the NDA to the vendor for signature"
+      ],
+      "parameters": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "required": true,
+          "description": "document id"
+        },
+        {
+          "name": "signer_email",
+          "type": "string",
+          "required": true,
+          "description": "signer email"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "esign.hellosign_send_signature_request",
+      "name": "hellosign_send_signature_request",
+      "cluster": "esign",
+      "description": "Send a signature request via Dropbox Sign (HelloSign).",
+      "capabilities": "Send a signature request via Dropbox Sign (HelloSign).",
+      "side_effects": "write",
+      "tags": [
+        "hellosign",
+        "dropbox-sign",
+        "e-signature",
+        "sign",
+        "request"
+      ],
+      "examples": [
+        "Get the offer letter signed via HelloSign"
+      ],
+      "parameters": [
+        {
+          "name": "file",
+          "type": "string",
+          "required": true,
+          "description": "file"
+        },
+        {
+          "name": "signer_email",
+          "type": "string",
+          "required": true,
+          "description": "signer email"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "esign.adobe_sign_send_agreement",
+      "name": "adobe_sign_send_agreement",
+      "cluster": "esign",
+      "description": "Send an agreement for signature via Adobe Acrobat Sign.",
+      "capabilities": "Send an agreement for signature via Adobe Acrobat Sign.",
+      "side_effects": "write",
+      "tags": [
+        "adobe-sign",
+        "e-signature",
+        "sign",
+        "agreement",
+        "contract"
+      ],
+      "examples": [
+        "Send the contract for Adobe Sign signature"
+      ],
+      "parameters": [
+        {
+          "name": "document",
+          "type": "string",
+          "required": true,
+          "description": "document"
+        },
+        {
+          "name": "signer_email",
+          "type": "string",
+          "required": true,
+          "description": "signer email"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "maps.google_maps_distance_matrix",
+      "name": "google_maps_distance_matrix",
+      "cluster": "maps",
+      "description": "Compute travel time and distance between locations.",
+      "capabilities": "Compute travel time and distance between locations.",
+      "side_effects": "read",
+      "tags": [
+        "google-maps",
+        "distance",
+        "travel-time",
+        "route",
+        "directions"
+      ],
+      "examples": [
+        "Calculate driving time between New York and Boston"
+      ],
+      "parameters": [
+        {
+          "name": "origin",
+          "type": "string",
+          "required": true,
+          "description": "origin"
+        },
+        {
+          "name": "destination",
+          "type": "string",
+          "required": true,
+          "description": "destination"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "maps.google_maps_geocode",
+      "name": "google_maps_geocode",
+      "cluster": "maps",
+      "description": "Geocode an address to latitude/longitude.",
+      "capabilities": "Geocode an address to latitude/longitude.",
+      "side_effects": "read",
+      "tags": [
+        "google-maps",
+        "geocode",
+        "address",
+        "coordinates",
+        "location"
+      ],
+      "examples": [
+        "Get the coordinates for 1600 Amphitheatre Pkwy"
+      ],
+      "parameters": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "address"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "maps.mapbox_directions",
+      "name": "mapbox_directions",
+      "cluster": "maps",
+      "description": "Get turn-by-turn directions between waypoints via Mapbox.",
+      "capabilities": "Get turn-by-turn directions between waypoints via Mapbox.",
+      "side_effects": "read",
+      "tags": [
+        "mapbox",
+        "directions",
+        "route",
+        "navigation",
+        "maps"
+      ],
+      "examples": [
+        "Give me directions from the office to the airport"
+      ],
+      "parameters": [
+        {
+          "name": "coordinates",
+          "type": "string",
+          "required": true,
+          "description": "coordinates"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "environment.openweather_current_conditions",
+      "name": "openweather_current_conditions",
+      "cluster": "environment",
+      "description": "Get current weather conditions for a location.",
+      "capabilities": "Get current weather conditions for a location.",
+      "side_effects": "read",
+      "tags": [
+        "weather",
+        "temperature",
+        "forecast",
+        "conditions",
+        "climate"
+      ],
+      "examples": [
+        "How hot is Mumbai today?"
+      ],
+      "parameters": [
+        {
+          "name": "location",
+          "type": "string",
+          "required": true,
+          "description": "location"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "environment.openweather_forecast",
+      "name": "openweather_forecast",
+      "cluster": "environment",
+      "description": "Get a multi-day weather forecast for a location.",
+      "capabilities": "Get a multi-day weather forecast for a location.",
+      "side_effects": "read",
+      "tags": [
+        "weather",
+        "forecast",
+        "rain",
+        "temperature",
+        "5-day"
+      ],
+      "examples": [
+        "Will it rain in London this weekend?"
+      ],
+      "parameters": [
+        {
+          "name": "location",
+          "type": "string",
+          "required": true,
+          "description": "location"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "environment.air_quality_index_lookup",
+      "name": "air_quality_index_lookup",
+      "cluster": "environment",
+      "description": "Look up the current air quality index (AQI) for a city.",
+      "capabilities": "Look up the current air quality index (AQI) for a city.",
+      "side_effects": "read",
+      "tags": [
+        "air-quality",
+        "aqi",
+        "pollution",
+        "environment",
+        "health"
+      ],
+      "examples": [
+        "What is the current AQI in New Delhi?"
+      ],
+      "parameters": [
+        {
+          "name": "city",
+          "type": "string",
+          "required": true,
+          "description": "city"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "ai.openai_chat_completion",
+      "name": "openai_chat_completion",
+      "cluster": "ai",
+      "description": "Generate a text completion / chat response from an LLM.",
+      "capabilities": "Generate a text completion / chat response from an LLM.",
+      "side_effects": "write",
+      "tags": [
+        "openai",
+        "llm",
+        "chat",
+        "completion",
+        "gpt",
+        "generate-text"
+      ],
+      "examples": [
+        "Summarize this article in three bullets"
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": "prompt"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "ai.openai_image_generation",
+      "name": "openai_image_generation",
+      "cluster": "ai",
+      "description": "Generate an image from a text prompt (DALL\u00b7E).",
+      "capabilities": "Generate an image from a text prompt (DALL\u00b7E).",
+      "side_effects": "write",
+      "tags": [
+        "openai",
+        "dall-e",
+        "image",
+        "generation",
+        "art",
+        "create-image"
+      ],
+      "examples": [
+        "Generate an image of a red panda on Mars"
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": "prompt"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "ai.whisper_speech_to_text",
+      "name": "whisper_speech_to_text",
+      "cluster": "ai",
+      "description": "Transcribe an audio file to text (Whisper).",
+      "capabilities": "Transcribe an audio file to text (Whisper).",
+      "side_effects": "read",
+      "tags": [
+        "whisper",
+        "transcribe",
+        "speech-to-text",
+        "audio",
+        "stt"
+      ],
+      "examples": [
+        "Transcribe the attached voice memo"
+      ],
+      "parameters": [
+        {
+          "name": "audio_file",
+          "type": "string",
+          "required": true,
+          "description": "audio file"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "ai.elevenlabs_text_to_speech",
+      "name": "elevenlabs_text_to_speech",
+      "cluster": "ai",
+      "description": "Synthesize natural speech audio from text.",
+      "capabilities": "Synthesize natural speech audio from text.",
+      "side_effects": "write",
+      "tags": [
+        "elevenlabs",
+        "text-to-speech",
+        "tts",
+        "voice",
+        "audio"
+      ],
+      "examples": [
+        "Turn this paragraph into a voiceover"
+      ],
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "text"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "ai.stable_diffusion_generate_image",
+      "name": "stable_diffusion_generate_image",
+      "cluster": "ai",
+      "description": "Generate an image from text using Stable Diffusion.",
+      "capabilities": "Generate an image from text using Stable Diffusion.",
+      "side_effects": "write",
+      "tags": [
+        "stable-diffusion",
+        "image",
+        "generation",
+        "art",
+        "create-image"
+      ],
+      "examples": [
+        "Create artwork of a neon city with Stable Diffusion"
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": "prompt"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "ai.translate_text",
+      "name": "translate_text",
+      "cluster": "ai",
+      "description": "Translate text from one language to another.",
+      "capabilities": "Translate text from one language to another.",
+      "side_effects": "read",
+      "tags": [
+        "translate",
+        "translation",
+        "language",
+        "localize",
+        "i18n"
+      ],
+      "examples": [
+        "Translate this message into Spanish"
+      ],
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "text"
+        },
+        {
+          "name": "target_language",
+          "type": "string",
+          "required": true,
+          "description": "target language"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "ai.ocr_extract_text",
+      "name": "ocr_extract_text",
+      "cluster": "ai",
+      "description": "Extract text from an image or scanned document (OCR).",
+      "capabilities": "Extract text from an image or scanned document (OCR).",
+      "side_effects": "read",
+      "tags": [
+        "ocr",
+        "extract-text",
+        "image",
+        "document",
+        "scan"
+      ],
+      "examples": [
+        "Pull the text out of this receipt photo"
+      ],
+      "parameters": [
+        {
+          "name": "image",
+          "type": "string",
+          "required": true,
+          "description": "image"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "web.wikipedia_summary_fetch",
+      "name": "wikipedia_summary_fetch",
+      "cluster": "web",
+      "description": "Fetch a short summary of a topic from Wikipedia.",
+      "capabilities": "Fetch a short summary of a topic from Wikipedia.",
+      "side_effects": "read",
+      "tags": [
+        "wikipedia",
+        "summary",
+        "knowledge",
+        "encyclopedia",
+        "lookup"
+      ],
+      "examples": [
+        "Give me a quick summary of Nikola Tesla"
+      ],
+      "parameters": [
+        {
+          "name": "topic",
+          "type": "string",
+          "required": true,
+          "description": "topic"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "web.web_search",
+      "name": "web_search",
+      "cluster": "web",
+      "description": "Search the web and return top results.",
+      "capabilities": "Search the web and return top results.",
+      "side_effects": "read",
+      "tags": [
+        "web-search",
+        "google",
+        "search",
+        "results",
+        "internet"
+      ],
+      "examples": [
+        "Search the web for the latest on the merger"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "query"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "web.web_scraper_fetch_page",
+      "name": "web_scraper_fetch_page",
+      "cluster": "web",
+      "description": "Fetch and extract the readable content of a web page.",
+      "capabilities": "Fetch and extract the readable content of a web page.",
+      "side_effects": "read",
+      "tags": [
+        "scraper",
+        "fetch",
+        "web",
+        "html",
+        "extract",
+        "crawl"
+      ],
+      "examples": [
+        "Grab the article text from this URL"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "description": "url"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "web.arxiv_search_papers",
+      "name": "arxiv_search_papers",
+      "cluster": "web",
+      "description": "Search arXiv for academic papers.",
+      "capabilities": "Search arXiv for academic papers.",
+      "side_effects": "read",
+      "tags": [
+        "arxiv",
+        "papers",
+        "research",
+        "academic",
+        "search"
+      ],
+      "examples": [
+        "Find recent arXiv papers on retrieval augmentation"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "query"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "ecommerce.shopify_create_order",
+      "name": "shopify_create_order",
+      "cluster": "ecommerce",
+      "description": "Create an order in a Shopify store.",
+      "capabilities": "Create an order in a Shopify store.",
+      "side_effects": "write",
+      "tags": [
+        "shopify",
+        "order",
+        "ecommerce",
+        "store",
+        "purchase"
+      ],
+      "examples": [
+        "Create a Shopify order for the customer"
+      ],
+      "parameters": [
+        {
+          "name": "line_items",
+          "type": "string",
+          "required": true,
+          "description": "line items"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "ecommerce.shopify_update_inventory",
+      "name": "shopify_update_inventory",
+      "cluster": "ecommerce",
+      "description": "Update inventory levels for a Shopify product.",
+      "capabilities": "Update inventory levels for a Shopify product.",
+      "side_effects": "write",
+      "tags": [
+        "shopify",
+        "inventory",
+        "stock",
+        "ecommerce",
+        "update"
+      ],
+      "examples": [
+        "Set the stock for the hoodie to 40"
+      ],
+      "parameters": [
+        {
+          "name": "inventory_item_id",
+          "type": "string",
+          "required": true,
+          "description": "inventory item id"
+        },
+        {
+          "name": "available",
+          "type": "string",
+          "required": true,
+          "description": "available"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "ecommerce.shopify_list_orders",
+      "name": "shopify_list_orders",
+      "cluster": "ecommerce",
+      "description": "List recent orders from a Shopify store.",
+      "capabilities": "List recent orders from a Shopify store.",
+      "side_effects": "read",
+      "tags": [
+        "shopify",
+        "orders",
+        "list",
+        "ecommerce",
+        "sales"
+      ],
+      "examples": [
+        "Show today's Shopify orders"
+      ],
+      "parameters": [
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "status"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "identity.okta_create_user",
+      "name": "okta_create_user",
+      "cluster": "identity",
+      "description": "Create a user in Okta and assign apps.",
+      "capabilities": "Create a user in Okta and assign apps.",
+      "side_effects": "write",
+      "tags": [
+        "okta",
+        "user",
+        "identity",
+        "provision",
+        "sso",
+        "create"
+      ],
+      "examples": [
+        "Provision an Okta account for the new hire"
+      ],
+      "parameters": [
+        {
+          "name": "email",
+          "type": "string",
+          "required": true,
+          "description": "email"
+        },
+        {
+          "name": "first_name",
+          "type": "string",
+          "required": true,
+          "description": "first name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "identity.okta_deactivate_user",
+      "name": "okta_deactivate_user",
+      "cluster": "identity",
+      "description": "Deactivate an Okta user (offboarding).",
+      "capabilities": "Deactivate an Okta user (offboarding).",
+      "side_effects": "write",
+      "tags": [
+        "okta",
+        "deactivate",
+        "offboard",
+        "identity",
+        "disable"
+      ],
+      "examples": [
+        "Deactivate the departing employee in Okta"
+      ],
+      "parameters": [
+        {
+          "name": "user_id",
+          "type": "string",
+          "required": true,
+          "description": "user id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "identity.auth0_create_user",
+      "name": "auth0_create_user",
+      "cluster": "identity",
+      "description": "Create a user in Auth0.",
+      "capabilities": "Create a user in Auth0.",
+      "side_effects": "write",
+      "tags": [
+        "auth0",
+        "user",
+        "identity",
+        "auth",
+        "create"
+      ],
+      "examples": [
+        "Create an Auth0 user for the test account"
+      ],
+      "parameters": [
+        {
+          "name": "email",
+          "type": "string",
+          "required": true,
+          "description": "email"
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "required": true,
+          "description": "password"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "identity.vault_read_secret",
+      "name": "vault_read_secret",
+      "cluster": "identity",
+      "description": "Read a secret from HashiCorp Vault.",
+      "capabilities": "Read a secret from HashiCorp Vault.",
+      "side_effects": "read",
+      "tags": [
+        "vault",
+        "secret",
+        "credentials",
+        "security",
+        "read"
+      ],
+      "examples": [
+        "Read the database password from Vault"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "description": "path"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "identity.onepassword_get_item",
+      "name": "onepassword_get_item",
+      "cluster": "identity",
+      "description": "Retrieve an item/secret from 1Password.",
+      "capabilities": "Retrieve an item/secret from 1Password.",
+      "side_effects": "read",
+      "tags": [
+        "1password",
+        "secret",
+        "password",
+        "credentials",
+        "vault"
+      ],
+      "examples": [
+        "Get the API key from 1Password"
+      ],
+      "parameters": [
+        {
+          "name": "item",
+          "type": "string",
+          "required": true,
+          "description": "item"
+        },
+        {
+          "name": "vault",
+          "type": "string",
+          "required": false,
+          "description": "vault"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "social.twitter_post_tweet",
+      "name": "twitter_post_tweet",
+      "cluster": "social",
+      "description": "Post a tweet to X/Twitter.",
+      "capabilities": "Post a tweet to X/Twitter.",
+      "side_effects": "write",
+      "tags": [
+        "twitter",
+        "x",
+        "tweet",
+        "post",
+        "social"
+      ],
+      "examples": [
+        "Tweet the launch announcement"
+      ],
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "text"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "social.linkedin_share_post",
+      "name": "linkedin_share_post",
+      "cluster": "social",
+      "description": "Share a post on LinkedIn.",
+      "capabilities": "Share a post on LinkedIn.",
+      "side_effects": "write",
+      "tags": [
+        "linkedin",
+        "post",
+        "share",
+        "social",
+        "professional"
+      ],
+      "examples": [
+        "Share the blog post on LinkedIn"
+      ],
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "text"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "spreadsheets.google_sheets_append_row",
+      "name": "google_sheets_append_row",
+      "cluster": "spreadsheets",
+      "description": "Append a row of values to a Google Sheet.",
+      "capabilities": "Append a row of values to a Google Sheet.",
+      "side_effects": "write",
+      "tags": [
+        "google-sheets",
+        "spreadsheet",
+        "append",
+        "row",
+        "data"
+      ],
+      "examples": [
+        "Log the lead into the tracking Google Sheet"
+      ],
+      "parameters": [
+        {
+          "name": "spreadsheet_id",
+          "type": "string",
+          "required": true,
+          "description": "spreadsheet id"
+        },
+        {
+          "name": "values",
+          "type": "string",
+          "required": true,
+          "description": "values"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "spreadsheets.google_sheets_read_range",
+      "name": "google_sheets_read_range",
+      "cluster": "spreadsheets",
+      "description": "Read a cell range from a Google Sheet.",
+      "capabilities": "Read a cell range from a Google Sheet.",
+      "side_effects": "read",
+      "tags": [
+        "google-sheets",
+        "spreadsheet",
+        "read",
+        "range",
+        "cells"
+      ],
+      "examples": [
+        "Read the totals from the budget sheet"
+      ],
+      "parameters": [
+        {
+          "name": "spreadsheet_id",
+          "type": "string",
+          "required": true,
+          "description": "spreadsheet id"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": true,
+          "description": "range"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "spreadsheets.airtable_create_record",
+      "name": "airtable_create_record",
+      "cluster": "spreadsheets",
+      "description": "Create a record in an Airtable base.",
+      "capabilities": "Create a record in an Airtable base.",
+      "side_effects": "write",
+      "tags": [
+        "airtable",
+        "record",
+        "database",
+        "base",
+        "create"
+      ],
+      "examples": [
+        "Add a new row to the Airtable CRM base"
+      ],
+      "parameters": [
+        {
+          "name": "base_id",
+          "type": "string",
+          "required": true,
+          "description": "base id"
+        },
+        {
+          "name": "table",
+          "type": "string",
+          "required": true,
+          "description": "table"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "messaging.slack_create_channel",
+      "name": "slack_create_channel",
+      "cluster": "messaging",
+      "description": "Create a new Slack channel.",
+      "capabilities": "Create a new Slack channel.",
+      "side_effects": "write",
+      "tags": [
+        "slack",
+        "channel",
+        "create",
+        "workspace"
+      ],
+      "examples": [
+        "Create a #incident-2024 Slack channel"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "name"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "project.jira_add_comment",
+      "name": "jira_add_comment",
+      "cluster": "project",
+      "description": "Add a comment to a Jira issue.",
+      "capabilities": "Add a comment to a Jira issue.",
+      "side_effects": "write",
+      "tags": [
+        "jira",
+        "comment",
+        "note",
+        "issue",
+        "update"
+      ],
+      "examples": [
+        "Comment on ENG-77 that it's blocked"
+      ],
+      "parameters": [
+        {
+          "name": "issue_key",
+          "type": "string",
+          "required": true,
+          "description": "issue key"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "description": "body"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "developer.github_get_file_contents",
+      "name": "github_get_file_contents",
+      "cluster": "developer",
+      "description": "Read the contents of a file from a GitHub repo.",
+      "capabilities": "Read the contents of a file from a GitHub repo.",
+      "side_effects": "read",
+      "tags": [
+        "github",
+        "file",
+        "read",
+        "contents",
+        "git",
+        "source"
+      ],
+      "examples": [
+        "Show me the README from the repo"
+      ],
+      "parameters": [
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "description": "repo"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "description": "path"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "infra.aws_s3_delete_object",
+      "name": "aws_s3_delete_object",
+      "cluster": "infra",
+      "description": "Delete an object from an AWS S3 bucket.",
+      "capabilities": "Delete an object from an AWS S3 bucket.",
+      "side_effects": "delete",
+      "tags": [
+        "aws",
+        "s3",
+        "delete",
+        "object",
+        "bucket",
+        "remove"
+      ],
+      "examples": [
+        "Delete the stale backup from the S3 bucket"
+      ],
+      "parameters": [
+        {
+          "name": "bucket",
+          "type": "string",
+          "required": true,
+          "description": "bucket"
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "description": "key"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "video.zoom_delete_meeting",
+      "name": "zoom_delete_meeting",
+      "cluster": "video",
+      "description": "Delete a scheduled Zoom meeting.",
+      "capabilities": "Delete a scheduled Zoom meeting.",
+      "side_effects": "delete",
+      "tags": [
+        "zoom",
+        "delete",
+        "meeting",
+        "cancel",
+        "remove"
+      ],
+      "examples": [
+        "Cancel the Zoom meeting I set up"
+      ],
+      "parameters": [
+        {
+          "name": "meeting_id",
+          "type": "string",
+          "required": true,
+          "description": "meeting id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "calendar.google_calendar_delete_event",
+      "name": "google_calendar_delete_event",
+      "cluster": "calendar",
+      "description": "Delete an event from Google Calendar.",
+      "capabilities": "Delete an event from Google Calendar.",
+      "side_effects": "delete",
+      "tags": [
+        "google-calendar",
+        "delete",
+        "event",
+        "cancel",
+        "remove"
+      ],
+      "examples": [
+        "Cancel the 3pm meeting on my calendar"
+      ],
+      "parameters": [
+        {
+          "name": "event_id",
+          "type": "string",
+          "required": true,
+          "description": "event id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "support.zendesk_search_tickets",
+      "name": "zendesk_search_tickets",
+      "cluster": "support",
+      "description": "Search Zendesk tickets by query.",
+      "capabilities": "Search Zendesk tickets by query.",
+      "side_effects": "read",
+      "tags": [
+        "zendesk",
+        "search",
+        "tickets",
+        "support",
+        "find"
+      ],
+      "examples": [
+        "Find all urgent open Zendesk tickets"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "query"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "crm.salesforce_delete_record",
+      "name": "salesforce_delete_record",
+      "cluster": "crm",
+      "description": "Delete a record in Salesforce.",
+      "capabilities": "Delete a record in Salesforce.",
+      "side_effects": "delete",
+      "tags": [
+        "salesforce",
+        "delete",
+        "record",
+        "crm",
+        "remove"
+      ],
+      "examples": [
+        "Delete the duplicate Salesforce contact"
+      ],
+      "parameters": [
+        {
+          "name": "record_id",
+          "type": "string",
+          "required": true,
+          "description": "record id"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "payments.stripe_list_charges",
+      "name": "stripe_list_charges",
+      "cluster": "payments",
+      "description": "List recent charges in Stripe.",
+      "capabilities": "List recent charges in Stripe.",
+      "side_effects": "read",
+      "tags": [
+        "stripe",
+        "charges",
+        "list",
+        "payments",
+        "transactions"
+      ],
+      "examples": [
+        "List the last 10 Stripe charges"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "description": "limit"
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "fields": [
+          "id",
+          "status"
+        ]
+      }
+    }
+  ]
+}

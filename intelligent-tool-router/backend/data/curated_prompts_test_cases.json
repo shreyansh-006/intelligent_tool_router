@@ -1,0 +1,4426 @@
+{
+  "cases": [
+    {
+      "id": "P01",
+      "category": "basic_workflows",
+      "query": "A new user john.doe@company.com just signed up for the platform. Create their account, generate a verification token, email them the verification link with a personalized greeting using their full name \"John Doe\", add them to the onboarding drip sequence, and log the signup event for analytics.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "identity_auth.create_user_account",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.generate_verification_token",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.add_to_drip_sequence",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.log_event",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "identity_auth.create_user_account",
+          "identity_auth.generate_verification_token",
+          "communication_notify.send_email",
+          "communication_notify.add_to_drip_sequence",
+          "monitoring_observability.log_event"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P02",
+      "category": "basic_workflows",
+      "query": "Customer Sarah Chen (order ORD-2024-5432) completed checkout for a laptop (SKU: LAPTOP-PRO-001, qty 1, $1,299.99). Verify the warehouse has stock, validate her credit card ending 4532, process the charge, reserve inventory, email her the confirmation, create a shipment record, and mark the order confirmed.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.check_inventory",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.validate_payment_method",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.process_payment",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.reserve_inventory",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.create_shipment",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.update_order_status",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.check_inventory",
+          "finance_billing.validate_payment_method",
+          "finance_billing.process_payment",
+          "ecommerce_fulfillment.reserve_inventory",
+          "communication_notify.send_email",
+          "ecommerce_fulfillment.create_shipment",
+          "ecommerce_fulfillment.update_order_status"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P03",
+      "category": "basic_workflows",
+      "query": "New hire Marcus Johnson (EMP-2024-1089, starts 2024-01-15, Sales dept) needs an Active Directory account with a temporary password, IT equipment (MacBook Pro 14\", iPhone 13, 27\" monitor), Slack workspace access and addition to the #sales-team channel, benefits enrollment, a welcome email with credentials and orientation schedule, and a task created for his manager (EMP-2019-0442) to schedule a 1:1.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "identity_auth.create_ad_account",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.generate_temp_password",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "hr_onboarding.provision_equipment",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.add_to_slack",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.add_to_slack_channel",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "hr_onboarding.enroll_benefits",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "hr_onboarding.create_task",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "hr_onboarding.log_hr_event",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "identity_auth.create_ad_account",
+          "identity_auth.generate_temp_password",
+          "hr_onboarding.provision_equipment",
+          "communication_notify.add_to_slack",
+          "communication_notify.add_to_slack_channel",
+          "hr_onboarding.enroll_benefits",
+          "communication_notify.send_email",
+          "hr_onboarding.create_task",
+          "hr_onboarding.log_hr_event"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P04",
+      "category": "basic_workflows",
+      "query": "A new lead Maria Rodriguez (maria@techstartup.io) came from a LinkedIn campaign (CAMP-LI-001). Extract the domain from her email, look up company data via Clearbit, enrich her lead profile, score her against the ideal customer profile, create or find the CRM account, add her as a contact, assign the account to the right sales territory based on company location, look up the assigned rep, and send a personalized welcome email from that rep.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "crm_sales.extract_domain",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.lookup_company",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.enrich_lead",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.score_icp_match",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.find_or_create_crm_account",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.add_crm_contact",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.assign_territory",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.get_sales_rep",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "crm_sales.extract_domain",
+          "crm_sales.lookup_company",
+          "crm_sales.enrich_lead",
+          "crm_sales.score_icp_match",
+          "crm_sales.find_or_create_crm_account",
+          "crm_sales.add_crm_contact",
+          "crm_sales.assign_territory",
+          "crm_sales.get_sales_rep",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P05",
+      "category": "basic_workflows",
+      "query": "Stock for \"USB-C Cable 6ft\" (SKU: USBCABLE-6FT) dropped to 45 units, below the 100-unit threshold. Get all approved vendors, fetch their pricing, lead times, and reliability ratings, calculate the optimal order quantity (reorder point 150 + safety stock 50 \u2212 current 45 = 155 units), pick the best vendor by value, create a purchase order, email the procurement manager, and log the reorder event.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.get_approved_vendors",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.fetch_vendor_pricing",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.fetch_vendor_lead_times",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.fetch_vendor_ratings",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.calculate_order_qty",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.select_best_vendor",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.create_purchase_order",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.log_inventory_event",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.get_approved_vendors",
+          "ecommerce_fulfillment.fetch_vendor_pricing",
+          "ecommerce_fulfillment.fetch_vendor_lead_times",
+          "ecommerce_fulfillment.fetch_vendor_ratings",
+          "ecommerce_fulfillment.calculate_order_qty",
+          "ecommerce_fulfillment.select_best_vendor",
+          "ecommerce_fulfillment.create_purchase_order",
+          "communication_notify.send_email",
+          "ecommerce_fulfillment.log_inventory_event"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P06",
+      "category": "basic_workflows",
+      "query": "Migrate ~15,000 customer records from legacy CRM to Salesforce. Export all records, validate against the Salesforce schema, apply field mappings from the mapping file, deduplicate on email + company name, enrich missing critical fields, batch-import into Salesforce at 500 records per batch, verify the final record count, generate a migration report, and email it to the migration lead.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "data_integration.export_from_legacy",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.validate_schema",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.apply_field_mapping",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.deduplicate",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.enrich_missing_fields",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.validate_required_fields",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.batch_import_salesforce",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.verify_record_count",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.generate_migration_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "data_integration.export_from_legacy",
+          "data_integration.validate_schema",
+          "data_integration.apply_field_mapping",
+          "data_integration.deduplicate",
+          "data_integration.enrich_missing_fields",
+          "data_integration.validate_required_fields",
+          "data_integration.batch_import_salesforce",
+          "data_integration.verify_record_count",
+          "data_integration.generate_migration_report",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P07",
+      "category": "basic_workflows",
+      "query": "Marketing submitted campaign proposal PROP-2024-001 (budget $50,000). It needs sequential approval: Marketing Manager (user_001), then Compliance Officer (user_002), then CFO (user_003), then CMO (user_004). For each approver: send notification, wait for decision (24h timeout). If any approver rejects, mark proposal rejected and notify submitter. If all approve, mark approved and notify submitter.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "compliance_legal.get_approval_chain",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.fetch_proposal",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.send_approval_request",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.await_decision",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "compliance_legal.get_approval_chain",
+          "compliance_legal.fetch_proposal",
+          "compliance_legal.send_approval_request",
+          "compliance_legal.await_decision"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P08",
+      "category": "basic_workflows",
+      "query": "A support ticket arrives: \"I can't login to my account. I've tried resetting my password 3 times. Also, I was charged twice for my last order ORD-2024-3333.\" The system must: parse the ticket to extract both issues (login + billing), classify each issue, check if the login issue matches a known incident, verify the duplicate charge by looking up order payments, route the login issue to Tier 1 support, route the billing issue to the finance team, set SLA based on the highest priority, send acknowledgment, and create linked sub-tickets.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "support_ticketing.parse_ticket",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.extract_issues",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.classify_issue",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "support_ticketing.check_known_incidents",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.lookup_order_payments",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.create_sub_ticket",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "support_ticketing.route_ticket",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "support_ticketing.set_sla",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "support_ticketing.parse_ticket",
+          "support_ticketing.extract_issues",
+          "support_ticketing.classify_issue",
+          "support_ticketing.check_known_incidents",
+          "finance_billing.lookup_order_payments",
+          "support_ticketing.create_sub_ticket",
+          "support_ticketing.route_ticket",
+          "support_ticketing.set_sla",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P09",
+      "category": "basic_workflows",
+      "query": "A payment of $4,500 from customer CUST-2222 (card ending 9999) is submitted. The fraud pipeline must: fetch transaction history, compute risk from amount (avg is $120), velocity (3rd transaction today), geo-mismatch (IP geolocates to Nigeria, billing address is USA), and unknown device fingerprint. If risk score > 80: block, freeze account, notify fraud team, and send customer verification email.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "security_fraud.fetch_transaction_history",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.compute_amount_risk",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.compute_velocity_risk",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.geolocate_ip",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.compare_geo_to_billing",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.check_device_fingerprint",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.calculate_risk_score",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.log_fraud_event",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "security_fraud.fetch_transaction_history",
+          "security_fraud.compute_amount_risk",
+          "security_fraud.compute_velocity_risk",
+          "security_fraud.geolocate_ip",
+          "security_fraud.compare_geo_to_billing",
+          "security_fraud.check_device_fingerprint",
+          "security_fraud.calculate_risk_score",
+          "security_fraud.log_fraud_event"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P10",
+      "category": "basic_workflows",
+      "query": "Rotate API keys for the payment-service. Fetch all active keys, generate a new key, store in HashiCorp Vault, deploy to dev \u2192 staging \u2192 prod sequentially (verifying connectivity after each), revoke old keys, notify service owners, and log the rotation.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.list_active_keys",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.generate_new_api_key",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.store_in_vault",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.deploy_key",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "devops_infra.verify_connectivity",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "devops_infra.revoke_old_keys",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.log_key_rotation",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.list_active_keys",
+          "devops_infra.generate_new_api_key",
+          "devops_infra.store_in_vault",
+          "devops_infra.deploy_key",
+          "devops_infra.verify_connectivity",
+          "devops_infra.revoke_old_keys",
+          "communication_notify.send_email",
+          "devops_infra.log_key_rotation"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P11",
+      "category": "basic_workflows",
+      "query": "A developer merged a PR into main. Trigger the full pipeline: pull code, run unit tests, run integration tests, build Docker image, push to registry, deploy to staging, run smoke tests, if pass: canary deploy to prod (10% traffic), monitor error rate for 15 min, if <1% expand to 100%, else rollback, notify team.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.pull_code",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.run_unit_tests",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.run_integration_tests",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.build_docker_image",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.push_to_registry",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.deploy_to_staging",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.run_smoke_tests",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.monitor_error_rate",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.post_to_slack",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.pull_code",
+          "devops_infra.run_unit_tests",
+          "devops_infra.run_integration_tests",
+          "devops_infra.build_docker_image",
+          "devops_infra.push_to_registry",
+          "devops_infra.deploy_to_staging",
+          "devops_infra.run_smoke_tests",
+          "monitoring_observability.monitor_error_rate",
+          "communication_notify.post_to_slack"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P12",
+      "category": "basic_workflows",
+      "query": "Primary database in us-east-1 is unresponsive. Detect failure, check replica status in us-west-2, promote replica, update DNS, verify app connectivity, notify SRE, update status page, and start a new replica in eu-west-1.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "monitoring_observability.health_check",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.check_replica_status",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.promote_replica",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.update_dns",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.verify_app_connectivity",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.post_to_slack",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.update_status_page",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.create_new_replica",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.log_failover_event",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "monitoring_observability.health_check",
+          "devops_infra.check_replica_status",
+          "devops_infra.promote_replica",
+          "devops_infra.update_dns",
+          "monitoring_observability.verify_app_connectivity",
+          "communication_notify.send_email",
+          "communication_notify.post_to_slack",
+          "communication_notify.update_status_page",
+          "devops_infra.create_new_replica",
+          "monitoring_observability.log_failover_event"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P13",
+      "category": "basic_workflows",
+      "query": "Every Monday 8 AM: fetch last week's closed deals, open pipeline, new leads, and churned accounts. Aggregate totals with week-over-week comparison. Render as PDF. Email to sales leadership. Post summary to #sales-weekly Slack. Archive the report.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "crm_sales.fetch_closed_deals",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.fetch_open_pipeline",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.fetch_new_leads",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.fetch_churned_accounts",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.fetch_prior_week_metrics",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.aggregate_metrics",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.generate_pdf_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.post_to_slack",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.archive_document",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "crm_sales.fetch_closed_deals",
+          "crm_sales.fetch_open_pipeline",
+          "crm_sales.fetch_new_leads",
+          "crm_sales.fetch_churned_accounts",
+          "crm_sales.fetch_prior_week_metrics",
+          "crm_sales.aggregate_metrics",
+          "crm_sales.generate_pdf_report",
+          "communication_notify.send_email",
+          "communication_notify.post_to_slack",
+          "data_integration.archive_document"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P14",
+      "category": "basic_workflows",
+      "query": "User uploads customer_import.csv with 2,500 records. Parse the file, validate schema (required: name, email, phone), validate email format, check duplicates against existing database, separate valid from invalid, batch-insert valid records, generate error report for rejected rows with reasons, and email the report.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "data_integration.parse_csv",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.validate_schema",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.validate_email_format",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.check_duplicates",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.separate_valid_invalid",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.batch_insert",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.generate_error_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "data_integration.parse_csv",
+          "data_integration.validate_schema",
+          "data_integration.validate_email_format",
+          "data_integration.check_duplicates",
+          "data_integration.separate_valid_invalid",
+          "data_integration.batch_insert",
+          "data_integration.generate_error_report",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P15",
+      "category": "basic_workflows",
+      "query": "Customer Mike Lee (CUST-1234) requests return for order ORD-2024-1111, item HEADPHONES-BT-01 ($79.99, purchased 10 days ago). Verify 30-day return window, check return policy for electronics, create RMA, generate prepaid shipping label, process refund to original payment, update inventory for expected return, email customer RMA + label, log the return.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.fetch_order",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.check_return_window",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.get_return_policy",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.create_rma",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.generate_shipping_label",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.process_refund",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.update_inventory_expected_return",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.log_return",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.fetch_order",
+          "ecommerce_fulfillment.check_return_window",
+          "ecommerce_fulfillment.get_return_policy",
+          "ecommerce_fulfillment.create_rma",
+          "ecommerce_fulfillment.generate_shipping_label",
+          "finance_billing.process_refund",
+          "ecommerce_fulfillment.update_inventory_expected_return",
+          "communication_notify.send_email",
+          "ecommerce_fulfillment.log_return"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P16",
+      "category": "ecommerce_fulfillment",
+      "query": "Order ORD-2024-7777 has 3 items: SKU-A (WH-East + WH-West), SKU-B (WH-East only), SKU-C (WH-West only). No single warehouse can fulfill everything. Find the cheapest split-shipment combination by calculating shipping costs from each warehouse to the customer in Chicago, create shipments, and email tracking for each.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.check_inventory",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.evaluate_single_warehouse",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.calculate_shipping",
+            "min_calls": 4,
+            "max_calls": 4
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.select_cheapest_split",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.create_shipment",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.check_inventory",
+          "ecommerce_fulfillment.evaluate_single_warehouse",
+          "ecommerce_fulfillment.calculate_shipping",
+          "ecommerce_fulfillment.select_cheapest_split",
+          "ecommerce_fulfillment.create_shipment",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P17",
+      "category": "ecommerce_fulfillment",
+      "query": "For SEASONAL-JACKET ($149.99, cost $65): fetch competitor prices from 3 competitors, fetch 7-day demand metrics (page views, cart adds, conversion), check inventory level, apply pricing rules (high demand + low stock \u2192 increase up to 20%; never below cost), calculate new price, update catalog and all 3 sales channels, notify merchandising team.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.fetch_competitor_prices",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.fetch_demand_metrics",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.fetch_inventory_level",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.evaluate_pricing_rules",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.calculate_new_price",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.update_catalog_price",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.update_channel_price",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "communication_notify.notify_team",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.fetch_competitor_prices",
+          "ecommerce_fulfillment.fetch_demand_metrics",
+          "ecommerce_fulfillment.fetch_inventory_level",
+          "ecommerce_fulfillment.evaluate_pricing_rules",
+          "ecommerce_fulfillment.calculate_new_price",
+          "ecommerce_fulfillment.update_catalog_price",
+          "ecommerce_fulfillment.update_channel_price",
+          "communication_notify.notify_team"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P18",
+      "category": "ecommerce_fulfillment",
+      "query": "German customer orders SKU-EXPORT-01 ($250 USD) from US warehouse. Check export compliance, calculate EU import duties and VAT (19% Germany), convert USD\u2192EUR, calculate landed cost, verify EORI number, create commercial invoice, generate customs declaration, create DHL international shipment, email total breakdown.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.fetch_product",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.check_export_compliance",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.calculate_import_duty",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.calculate_vat",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.convert_currency",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.calculate_landed_cost",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.verify_eori",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.create_commercial_invoice",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.generate_customs_declaration",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.create_international_shipment",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.fetch_product",
+          "compliance_legal.check_export_compliance",
+          "finance_billing.calculate_import_duty",
+          "finance_billing.calculate_vat",
+          "finance_billing.convert_currency",
+          "finance_billing.calculate_landed_cost",
+          "compliance_legal.verify_eori",
+          "compliance_legal.create_commercial_invoice",
+          "compliance_legal.generate_customs_declaration",
+          "ecommerce_fulfillment.create_international_shipment",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P19",
+      "category": "ecommerce_fulfillment",
+      "query": "Product RECALL-WIDGET (Batch-2024-A) has a safety defect. Identify all customers who purchased this batch, stop active shipments, remove from all sales channels, send every affected customer recall instructions + prepaid return label, issue automatic refunds, create a dedicated support queue, report to CPSC, update product status, and generate a recall report for leadership.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.identify_affected_customers",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.stop_active_shipments",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.remove_from_channels",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.generate_return_label",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "finance_billing.process_refund",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.create_support_queue",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.submit_regulatory_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.update_product_status",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.generate_recall_report",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.identify_affected_customers",
+          "ecommerce_fulfillment.stop_active_shipments",
+          "ecommerce_fulfillment.remove_from_channels",
+          "ecommerce_fulfillment.generate_return_label",
+          "communication_notify.send_email",
+          "finance_billing.process_refund",
+          "support_ticketing.create_support_queue",
+          "compliance_legal.submit_regulatory_report",
+          "ecommerce_fulfillment.update_product_status",
+          "ecommerce_fulfillment.generate_recall_report"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P20",
+      "category": "ecommerce_fulfillment",
+      "query": "Customer applies two coupons at checkout: SAVE20 (20% off) and FREESHIP (free shipping, min $50). Validate each coupon individually (not expired, usage limit), check stacking rules (max 1 percent + 1 shipping allowed), verify cart meets conditions, apply percentage discount first, check shipping eligibility on discounted total, calculate final total with breakdown.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.validate_coupon",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.check_stacking_rules",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.apply_percentage_coupon",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.check_shipping_coupon_eligibility",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.apply_shipping_coupon",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.calculate_final_total",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.return_price_breakdown",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.validate_coupon",
+          "ecommerce_fulfillment.check_stacking_rules",
+          "ecommerce_fulfillment.apply_percentage_coupon",
+          "ecommerce_fulfillment.check_shipping_coupon_eligibility",
+          "ecommerce_fulfillment.apply_shipping_coupon",
+          "ecommerce_fulfillment.calculate_final_total",
+          "ecommerce_fulfillment.return_price_breakdown"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P21",
+      "category": "ecommerce_fulfillment",
+      "query": "Order with 3 items: Item A (standard shipping), Item B (express, needed by Friday), Item C (in-store pickup at Store #42). Detect delivery methods, split into 3 sub-orders, process payment once, create shipments for A and B, create pickup reservation for C, send separate notifications per sub-order, link all to parent order.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.detect_delivery_methods",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.split_order",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.process_payment",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.create_shipment",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.create_pickup_reservation",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.link_sub_orders",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.detect_delivery_methods",
+          "ecommerce_fulfillment.split_order",
+          "finance_billing.process_payment",
+          "ecommerce_fulfillment.create_shipment",
+          "ecommerce_fulfillment.create_pickup_reservation",
+          "communication_notify.send_email",
+          "ecommerce_fulfillment.link_sub_orders"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P22",
+      "category": "ecommerce_fulfillment",
+      "query": "Daily job at noon: fetch abandoned carts older than 4 hours, filter to carts with items still in stock, check each customer's email opt-in, for opted-in: generate a 10% discount code, send recovery email with cart items and discount, schedule 48-hour follow-up reminder, aggregate metrics, post summary to #marketing-ops.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.fetch_abandoned_carts",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.check_items_in_stock",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.fetch_email_prefs",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "crm_sales.aggregate_campaign_metrics",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.post_to_slack",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.fetch_abandoned_carts",
+          "ecommerce_fulfillment.check_items_in_stock",
+          "communication_notify.fetch_email_prefs",
+          "crm_sales.aggregate_campaign_metrics",
+          "communication_notify.post_to_slack"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P23",
+      "category": "ecommerce_fulfillment",
+      "query": "Flash sale 14:00\u201318:00 UTC today. Select top 20 products by margin with >100 stock, calculate 30% discount (verify above cost), update catalog with sale tags, pre-warm CDN, auto-scale infrastructure to 3x, schedule price revert at 18:00, send push notifications, post to social media, set up real-time monitoring.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.query_products",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.calculate_sale_prices",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.validate_above_cost",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.batch_update_prices",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.prewarm_cdn",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.scale_infrastructure",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.schedule_price_revert",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_push_notification",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.post_to_social",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.setup_realtime_monitoring",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.query_products",
+          "ecommerce_fulfillment.calculate_sale_prices",
+          "ecommerce_fulfillment.validate_above_cost",
+          "ecommerce_fulfillment.batch_update_prices",
+          "devops_infra.prewarm_cdn",
+          "devops_infra.scale_infrastructure",
+          "ecommerce_fulfillment.schedule_price_revert",
+          "communication_notify.send_push_notification",
+          "communication_notify.post_to_social",
+          "monitoring_observability.setup_realtime_monitoring"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P24",
+      "category": "ecommerce_fulfillment",
+      "query": "CUST-3333's annual plan ($1,200) is due. Check auto-renewal, attempt primary card (expired \u2192 fails), try backup card, if that fails: send dunning email, set 7-day grace period, schedule retries at day 3 and 7, if all fail: downgrade to free and notify customer + account manager.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.check_auto_renewal",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.attempt_charge",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "finance_billing.fetch_backup_methods",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.check_auto_renewal",
+          "finance_billing.attempt_charge",
+          "finance_billing.fetch_backup_methods"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P25",
+      "category": "ecommerce_fulfillment",
+      "query": "Calculate January 2024 payout for SELLER-100. Fetch completed orders, calculate gross, subtract 12% commission, subtract returns/refunds, subtract chargebacks, add promotional credits, calculate net, create settlement, initiate bank transfer, generate statement, email seller.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.fetch_completed_orders",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.calculate_gross_sales",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.calculate_commission",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_returns",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_chargebacks",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_promo_credits",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.calculate_net_payout",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.create_settlement",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.initiate_bank_transfer",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.generate_payout_statement",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.fetch_completed_orders",
+          "finance_billing.calculate_gross_sales",
+          "finance_billing.calculate_commission",
+          "finance_billing.fetch_returns",
+          "finance_billing.fetch_chargebacks",
+          "finance_billing.fetch_promo_credits",
+          "finance_billing.calculate_net_payout",
+          "finance_billing.create_settlement",
+          "finance_billing.initiate_bank_transfer",
+          "finance_billing.generate_payout_statement",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P26",
+      "category": "financial_billing",
+      "query": "Acme Corp (CUST-5432) upgrades from Pro ($500/mo) to Enterprise ($2,000/mo) on Jan 15. Validate upgrade path, calculate pro-rata credit for 16 unused days ($258.06), charge the difference ($1,741.94), update subscription, create invoice, email billing and admin contacts, log event.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.validate_upgrade_path",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_subscription",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.calc_prorata_credit",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.calc_charge",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.update_subscription",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.charge_payment",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.create_invoice",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "monitoring_observability.log_event",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.validate_upgrade_path",
+          "finance_billing.fetch_subscription",
+          "finance_billing.calc_prorata_credit",
+          "finance_billing.calc_charge",
+          "finance_billing.update_subscription",
+          "finance_billing.charge_payment",
+          "finance_billing.create_invoice",
+          "communication_notify.send_email",
+          "monitoring_observability.log_event"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P27",
+      "category": "financial_billing",
+      "query": "December 2023 close: fetch ledger transactions, fetch Stripe payment data, match transactions, identify discrepancies >$100, fetch invoices/POs for discrepancies, generate reconciliation report, send to accounting manager for approval, on approval lock period, generate consolidated report, email CFO and external auditor.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.fetch_ledger",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_stripe_transactions",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.match_transactions",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.identify_discrepancies",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_invoices",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_purchase_orders",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.generate_reconciliation_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.send_for_approval",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 2,
+            "max_calls": 2
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.fetch_ledger",
+          "finance_billing.fetch_stripe_transactions",
+          "finance_billing.match_transactions",
+          "finance_billing.identify_discrepancies",
+          "finance_billing.fetch_invoices",
+          "finance_billing.fetch_purchase_orders",
+          "finance_billing.generate_reconciliation_report",
+          "compliance_legal.send_for_approval",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P28",
+      "category": "financial_billing",
+      "query": "Vendor invoice INV-VENDOR-001 for \u20ac5,000 from German vendor. Fetch EUR/USD rate, convert, match to PO-2024-333, validate vendor, apply 30% withholding tax (international), record liability, schedule payment, email vendor with conversion details.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.receive_invoice",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_exchange_rate",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.convert_currency",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.match_to_purchase_order",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.validate_vendor",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.calculate_withholding",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.record_liability",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.schedule_payment",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.receive_invoice",
+          "finance_billing.fetch_exchange_rate",
+          "finance_billing.convert_currency",
+          "finance_billing.match_to_purchase_order",
+          "finance_billing.validate_vendor",
+          "finance_billing.calculate_withholding",
+          "finance_billing.record_liability",
+          "finance_billing.schedule_payment",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P29",
+      "category": "financial_billing",
+      "query": "Order ships to 3 addresses: New York (8.875%), Delaware (0%), California (9.75%). Determine tax jurisdiction for each, fetch rates, check product-specific exemptions, calculate tax per item per destination, aggregate total tax, return breakdown.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.determine_jurisdiction",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "finance_billing.fetch_tax_rates",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.check_exemptions",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "finance_billing.calculate_tax",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "finance_billing.aggregate_tax",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.determine_jurisdiction",
+          "finance_billing.fetch_tax_rates",
+          "finance_billing.check_exemptions",
+          "finance_billing.calculate_tax",
+          "finance_billing.aggregate_tax"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P30",
+      "category": "financial_billing",
+      "query": "Employee EMP-EXP-001 submits 5 expenses: flight $450, hotel $320/2nights, dinner $185/3people, taxi $45, conference $800. Validate each against policy (hotel max $200/night, dinner max $50/person, conference requires pre-approval). Flag violations, check duplicates, verify receipts, route to manager, process reimbursement on approval.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.parse_expense_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.validate_against_policy",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "finance_billing.check_preapproval",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.check_duplicate_submissions",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.verify_receipts",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.flag_violations",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.route_for_approval",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.parse_expense_report",
+          "finance_billing.validate_against_policy",
+          "finance_billing.check_preapproval",
+          "finance_billing.check_duplicate_submissions",
+          "finance_billing.verify_receipts",
+          "finance_billing.flag_violations",
+          "finance_billing.route_for_approval"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P31",
+      "category": "financial_billing",
+      "query": "12-month SaaS contract worth $120,000 (Jan\u2013Dec 2024). Create contract record, calculate monthly recognition ($10,000/mo), create deferred revenue entry, set up 12 monthly journal entries, configure monthly triggers, generate schedule report, email finance.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.create_contract",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.calculate_recognition_schedule",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.create_deferred_revenue_entry",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.create_journal_entry",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.setup_monthly_trigger",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.generate_schedule_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.create_contract",
+          "finance_billing.calculate_recognition_schedule",
+          "finance_billing.create_deferred_revenue_entry",
+          "finance_billing.create_journal_entry",
+          "finance_billing.setup_monthly_trigger",
+          "finance_billing.generate_schedule_report",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P32",
+      "category": "financial_billing",
+      "query": "Weekly AR aging: fetch outstanding invoices, categorize by bucket (current, 30, 60, 90+), for >60 days send collection emails, for >90 days flag for collection agency, check if past-due customers have active orders (put on credit hold), generate aging report for controller.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.fetch_outstanding_invoices",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.categorize_by_aging",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.aggregate_by_bucket",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.send_collection_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.flag_for_collection_agency",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.check_active_orders_for_past_due",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.place_credit_hold",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.generate_aging_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.fetch_outstanding_invoices",
+          "finance_billing.categorize_by_aging",
+          "finance_billing.aggregate_by_bucket",
+          "finance_billing.send_collection_email",
+          "finance_billing.flag_for_collection_agency",
+          "finance_billing.check_active_orders_for_past_due",
+          "finance_billing.place_credit_hold",
+          "finance_billing.generate_aging_report",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P33",
+      "category": "financial_billing",
+      "query": "For each customer with credit: fetch 12-month payment history, calculate on-time %, fetch outstanding balance, fetch D&B risk score. Apply rules: increase 20% if on-time >95% + low risk; decrease 30% if on-time <70% or high risk; freeze if >90 days past due. Update limits, notify customers of changes, generate report.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.fetch_customers_with_credit",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_payment_history",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.calculate_on_time_pct",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_outstanding_balance",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.fetch_risk_score",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.apply_credit_policy",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.generate_credit_review_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.fetch_customers_with_credit",
+          "finance_billing.fetch_payment_history",
+          "finance_billing.calculate_on_time_pct",
+          "finance_billing.fetch_outstanding_balance",
+          "security_fraud.fetch_risk_score",
+          "finance_billing.apply_credit_policy",
+          "finance_billing.generate_credit_review_report",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P34",
+      "category": "data_integration",
+      "query": "Extract sales data from 3 sources (CRM, POS, eCommerce), transform to common schema, apply quality gates (completeness >99%, validity >98%, freshness <24h, uniqueness >99.9%). If any gate fails: quarantine bad records, alert data team. Load clean data. Generate quality scorecard.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "data_integration.extract_from_crm",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.extract_from_pos",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.extract_from_ecommerce",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.transform_to_schema",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.check_completeness",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.check_validity",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.check_freshness",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.check_uniqueness",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.load_clean_data",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.generate_quality_scorecard",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "data_integration.extract_from_crm",
+          "data_integration.extract_from_pos",
+          "data_integration.extract_from_ecommerce",
+          "data_integration.transform_to_schema",
+          "data_integration.check_completeness",
+          "data_integration.check_validity",
+          "data_integration.check_freshness",
+          "data_integration.check_uniqueness",
+          "data_integration.load_clean_data",
+          "data_integration.generate_quality_scorecard"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P35",
+      "category": "data_integration",
+      "query": "Verify consistency across OMS, Payment, and Inventory for 1,000 sampled orders. For each: fetch from all 3 systems, verify amounts match (within $0.01), verify timestamps within 5 minutes, flag inconsistencies, generate reconciliation report.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "data_integration.sample_recent_orders",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.fetch_from_oms",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.fetch_from_payment",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.fetch_from_inventory",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.verify_amount_consistency",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.verify_timestamp_consistency",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.aggregate_results",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.generate_reconciliation_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "data_integration.sample_recent_orders",
+          "data_integration.fetch_from_oms",
+          "data_integration.fetch_from_payment",
+          "data_integration.fetch_from_inventory",
+          "data_integration.verify_amount_consistency",
+          "data_integration.verify_timestamp_consistency",
+          "data_integration.aggregate_results",
+          "finance_billing.generate_reconciliation_report",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P36",
+      "category": "data_integration",
+      "query": "Make 5,000 API calls to an external vendor (limit: 100/min). Chunk into 50 batches, process with rate limiting, retry failures (max 3), track progress, pause if >5% fail in a batch and alert operator, resume on approval, generate completion report.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "data_integration.chunk_requests",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.execute_batch",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.retry_failures",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.check_failure_rate",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.track_progress",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.wait",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.generate_completion_report",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "data_integration.chunk_requests",
+          "data_integration.execute_batch",
+          "data_integration.retry_failures",
+          "data_integration.check_failure_rate",
+          "data_integration.track_progress",
+          "devops_infra.wait",
+          "data_integration.generate_completion_report"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P37",
+      "category": "data_integration",
+      "query": "Deliver order.completed webhook to 3 endpoints. For each: attempt with 5s timeout, on failure retry with exponential backoff (1s, 2s, 4s, 8s \u2014 4 retries), after all retries: move to DLQ. If >50% of endpoints fail: alert platform team. Generate delivery report.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "data_integration.prepare_payload",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.deliver_webhook",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.log_delivery_status",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.check_failure_rate",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.generate_delivery_report",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "data_integration.prepare_payload",
+          "data_integration.deliver_webhook",
+          "data_integration.log_delivery_status",
+          "data_integration.check_failure_rate",
+          "data_integration.generate_delivery_report"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P38",
+      "category": "data_integration",
+      "query": "Copy production database to test, anonymize all PII. Create snapshot, restore to test, auto-detect PII columns (name, email, phone, SSN, address), anonymize each type appropriately (faker names, hashed emails, 555 phones, redacted SSNs), verify FK integrity, run PII scanner to confirm zero PII, log for compliance.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.create_db_snapshot",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.restore_snapshot",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.identify_pii_columns",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.anonymize_names",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.anonymize_emails",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.anonymize_phones",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.redact_ssns",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.anonymize_addresses",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.verify_fk_integrity",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.run_pii_scanner",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.log_anonymization",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.create_db_snapshot",
+          "devops_infra.restore_snapshot",
+          "compliance_legal.identify_pii_columns",
+          "compliance_legal.anonymize_names",
+          "compliance_legal.anonymize_emails",
+          "compliance_legal.anonymize_phones",
+          "compliance_legal.redact_ssns",
+          "compliance_legal.anonymize_addresses",
+          "data_integration.verify_fk_integrity",
+          "compliance_legal.run_pii_scanner",
+          "compliance_legal.log_anonymization"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P39",
+      "category": "data_integration",
+      "query": "Aggregate logs from 5 microservices (auth, api, payments, notifications, analytics) for the last hour. Parse and normalize, correlate by trace ID, detect error spikes (>10/min), correlate across services to identify cascading failures, find root cause service, generate incident summary, alert on-call if cascade detected.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "monitoring_observability.fetch_logs",
+            "min_calls": 5,
+            "max_calls": 5
+          },
+          {
+            "tool_id": "data_integration.normalize_formats",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.correlate_by_trace_id",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.detect_error_spikes",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.correlate_cross_service",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.identify_root_cause",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.generate_incident_summary",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "monitoring_observability.fetch_logs",
+          "data_integration.normalize_formats",
+          "monitoring_observability.correlate_by_trace_id",
+          "monitoring_observability.detect_error_spikes",
+          "monitoring_observability.correlate_cross_service",
+          "monitoring_observability.identify_root_cause",
+          "monitoring_observability.generate_incident_summary"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P40",
+      "category": "data_integration",
+      "query": "User uploads document.pdf (15MB). Validate file type and size (max 25MB), scan for malware (ClamAV), OCR extract text, classify document type (invoice/contract/receipt), extract structured data based on type, validate against business rules, store original in S3, store extracted data in DB, notify user processing is complete.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "data_integration.validate_file_type",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.validate_file_size",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.scan_malware",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.extract_text_ocr",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.classify_document",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.extract_structured_data",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.validate_extracted_data",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.store_file_s3",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.store_extracted_data",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "data_integration.validate_file_type",
+          "data_integration.validate_file_size",
+          "security_fraud.scan_malware",
+          "data_integration.extract_text_ocr",
+          "data_integration.classify_document",
+          "data_integration.extract_structured_data",
+          "data_integration.validate_extracted_data",
+          "devops_infra.store_file_s3",
+          "data_integration.store_extracted_data",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P41",
+      "category": "security_auth",
+      "query": "Developer requests production DB access. Verify MFA, check role + team membership, verify access hours (M-F 9-6), check device posture (encrypted, patched, managed), verify security training completed, submit for manager approval, on approval: grant 4-hour time-boxed access with session recording, schedule auto-revocation, log everything.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "identity_auth.verify_mfa",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.check_role",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.check_team",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.verify_access_hours",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.check_device_posture",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.verify_training",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.submit_access_request",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.send_approval_request",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.log_access_grant",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "identity_auth.verify_mfa",
+          "identity_auth.check_role",
+          "identity_auth.check_team",
+          "identity_auth.verify_access_hours",
+          "identity_auth.check_device_posture",
+          "identity_auth.verify_training",
+          "identity_auth.submit_access_request",
+          "compliance_legal.send_approval_request",
+          "identity_auth.log_access_grant"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P42",
+      "category": "security_auth",
+      "query": "Employee EMP-SEC-001's credentials found in a breach dump. Immediately: force-reset password, revoke all sessions and API tokens, disable SSO, notify employee via SMS (not email \u2014 may be compromised), notify security team, audit last 72 hours of activity, if suspicious: quarantine accessed files, expand investigation, create security incident.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "identity_auth.force_password_reset",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.revoke_all_sessions",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.revoke_all_api_tokens",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.disable_sso",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_sms",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.notify_security_team",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.fetch_user_activity",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.analyze_suspicious_activity",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.create_security_incident",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "identity_auth.force_password_reset",
+          "identity_auth.revoke_all_sessions",
+          "identity_auth.revoke_all_api_tokens",
+          "identity_auth.disable_sso",
+          "communication_notify.send_sms",
+          "security_fraud.notify_security_team",
+          "security_fraud.fetch_user_activity",
+          "security_fraud.analyze_suspicious_activity",
+          "security_fraud.create_security_incident"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P43",
+      "category": "security_auth",
+      "query": "api.company.com cert expires in 14 days. Generate CSR, submit to Let's Encrypt, validate cert, deploy to 4 load balancers sequentially (health check after each), update vault, verify HTTPS from external monitor, notify ops, update cert inventory.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.check_certificate",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.generate_csr",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.submit_to_ca",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.validate_certificate",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.deploy_cert",
+            "min_calls": 4,
+            "max_calls": 4
+          },
+          {
+            "tool_id": "monitoring_observability.health_check",
+            "min_calls": 4,
+            "max_calls": 4
+          },
+          {
+            "tool_id": "devops_infra.update_vault",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.verify_https_external",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.update_cert_inventory",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.check_certificate",
+          "devops_infra.generate_csr",
+          "devops_infra.submit_to_ca",
+          "devops_infra.validate_certificate",
+          "devops_infra.deploy_cert",
+          "monitoring_observability.health_check",
+          "devops_infra.update_vault",
+          "monitoring_observability.verify_https_external",
+          "communication_notify.send_email",
+          "devops_infra.update_cert_inventory"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P44",
+      "category": "security_auth",
+      "query": "User reports accessing resources they shouldn't. Fetch direct roles, fetch each role's permissions, resolve inheritance chain, compute effective permission set, compare to expected for their job function, identify unexpected permissions via inheritance path, generate permission tree, recommend remediation.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "identity_auth.fetch_user_roles",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.fetch_role_permissions",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "identity_auth.resolve_inheritance",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.compute_effective_permissions",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.compare_to_expected",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.identify_unexpected",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.generate_permission_tree",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.recommend_remediation",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "identity_auth.fetch_user_roles",
+          "identity_auth.fetch_role_permissions",
+          "identity_auth.resolve_inheritance",
+          "identity_auth.compute_effective_permissions",
+          "identity_auth.compare_to_expected",
+          "identity_auth.identify_unexpected",
+          "identity_auth.generate_permission_tree",
+          "security_fraud.recommend_remediation",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P45",
+      "category": "security_auth",
+      "query": "Customer exercises GDPR right to erasure. Verify identity, identify all 6 data systems, determine which data must be retained (financial records 7 years), delete non-retained data, anonymize retained data, verify deletion across systems, issue compliance certificate, email confirmation, log audit trail (without PII).",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "compliance_legal.verify_identity",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.register_erasure_request",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.identify_data_locations",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.check_legal_holds",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.check_retention_requirements",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.delete_from_crm",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.delete_from_email_marketing",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.delete_from_analytics",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.anonymize_payment_records",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.delete_from_support",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.anonymize_logs",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.verify_deletion",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.generate_compliance_certificate",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.log_erasure_audit",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "compliance_legal.verify_identity",
+          "compliance_legal.register_erasure_request",
+          "compliance_legal.identify_data_locations",
+          "compliance_legal.check_legal_holds",
+          "compliance_legal.check_retention_requirements",
+          "compliance_legal.delete_from_crm",
+          "compliance_legal.delete_from_email_marketing",
+          "compliance_legal.delete_from_analytics",
+          "compliance_legal.anonymize_payment_records",
+          "compliance_legal.delete_from_support",
+          "compliance_legal.anonymize_logs",
+          "compliance_legal.verify_deletion",
+          "compliance_legal.generate_compliance_certificate",
+          "communication_notify.send_email",
+          "compliance_legal.log_erasure_audit"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P46",
+      "category": "security_auth",
+      "query": "Quarterly DB password rotation. Generate new password, update database, update Vault, identify all 8 dependent services, rolling-restart each (verify DB connectivity after each), if any fails: rollback password + vault + alert, on success: expire old password, generate rotation report.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "security_fraud.generate_secure_password",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.update_db_password",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.update_vault",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.identify_dependent_services",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.rolling_restart",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.verify_db_connection",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.generate_rotation_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "security_fraud.generate_secure_password",
+          "devops_infra.update_db_password",
+          "devops_infra.update_vault",
+          "devops_infra.identify_dependent_services",
+          "devops_infra.rolling_restart",
+          "devops_infra.verify_db_connection",
+          "devops_infra.generate_rotation_report",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P47",
+      "category": "security_auth",
+      "query": "Employee uploads file to shared drive. Intercept, scan for sensitive patterns (credit cards, SSNs, API keys, passwords), check destination classification (public/internal/confidential), verify uploader permission, if sensitive data found + public/internal destination: block upload and notify employee + security. If clean: allow and log.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "compliance_legal.intercept_upload",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.scan_content",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.get_classification",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "identity_auth.check_permission",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.evaluate_dlp_policy",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.log_dlp_scan",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "compliance_legal.intercept_upload",
+          "compliance_legal.scan_content",
+          "compliance_legal.get_classification",
+          "identity_auth.check_permission",
+          "compliance_legal.evaluate_dlp_policy",
+          "compliance_legal.log_dlp_scan"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P48",
+      "category": "security_auth",
+      "query": "Weekly scan of 20 production servers. Scan each for CVEs, classify severity, check patch availability, auto-apply patches for critical/high if no reboot needed, create tickets for reboot-needed patches, rescan patched servers to verify, generate compliance report, email CISO.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.get_server_inventory",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.run_vuln_scan",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.classify_vulns",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.check_patch_availability",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.verify_patches",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "security_fraud.rescan",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.generate_compliance_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.get_server_inventory",
+          "security_fraud.run_vuln_scan",
+          "security_fraud.classify_vulns",
+          "devops_infra.check_patch_availability",
+          "devops_infra.verify_patches",
+          "security_fraud.rescan",
+          "compliance_legal.generate_compliance_report",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P49",
+      "category": "communication_notifications",
+      "query": "API service at 50% error rate. Create incident record, page on-call via PagerDuty + SMS, set 15-min escalation timer, create Slack war room + Zoom bridge, fetch recent logs + metrics + deployment history, analyze error patterns, post analysis to war room, update status page, notify affected customers, on resolution: schedule post-mortem.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "monitoring_observability.create_incident",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.fetch_on_call",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_pagerduty_alert",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_sms",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.set_escalation_timer",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.create_slack_channel",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.create_zoom_meeting",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.post_to_slack",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "monitoring_observability.fetch_recent_logs",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.fetch_metrics",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.fetch_deployment_history",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.analyze_errors",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.update_status_page",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_customer_notification",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "monitoring_observability.create_incident",
+          "monitoring_observability.fetch_on_call",
+          "communication_notify.send_pagerduty_alert",
+          "communication_notify.send_sms",
+          "monitoring_observability.set_escalation_timer",
+          "communication_notify.create_slack_channel",
+          "communication_notify.create_zoom_meeting",
+          "communication_notify.post_to_slack",
+          "monitoring_observability.fetch_recent_logs",
+          "monitoring_observability.fetch_metrics",
+          "devops_infra.fetch_deployment_history",
+          "monitoring_observability.analyze_errors",
+          "communication_notify.update_status_page",
+          "communication_notify.send_customer_notification"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P50",
+      "category": "communication_notifications",
+      "query": "Critical alert unacknowledged for 15 minutes. Escalation: L1 (on-call, T+0) \u2192 L2 (team lead, T+5) \u2192 L3 (eng manager + phone call, T+10) \u2192 L4 (VP + CTO SMS + war room, T+15). Log every escalation.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "communication_notify.send_page",
+            "min_calls": 4,
+            "max_calls": 4
+          },
+          {
+            "tool_id": "devops_infra.wait",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "monitoring_observability.check_ack",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "monitoring_observability.log_escalation",
+            "min_calls": 3,
+            "max_calls": 3
+          },
+          {
+            "tool_id": "communication_notify.make_phone_call",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_sms",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.create_war_room",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "communication_notify.send_page",
+          "devops_infra.wait",
+          "monitoring_observability.check_ack",
+          "monitoring_observability.log_escalation",
+          "communication_notify.make_phone_call",
+          "communication_notify.send_sms",
+          "communication_notify.create_war_room"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P51",
+      "category": "communication_notifications",
+      "query": "Customer in chat about billing dispute, bot failed 3 resolution attempts. Detect handoff trigger, summarize conversation, check agent availability by skill (billing specialists), route to best available agent, transfer chat with full context, notify customer of wait time, if no agent in 5 min: offer callback, log handoff.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "support_ticketing.detect_handoff_trigger",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.summarize_conversation",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.check_agent_availability",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.select_agent",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.transfer_chat",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.notify_customer",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.notify_agent",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.log_handoff",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "support_ticketing.detect_handoff_trigger",
+          "support_ticketing.summarize_conversation",
+          "support_ticketing.check_agent_availability",
+          "support_ticketing.select_agent",
+          "support_ticketing.transfer_chat",
+          "communication_notify.notify_customer",
+          "communication_notify.notify_agent",
+          "support_ticketing.log_handoff"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P52",
+      "category": "communication_notifications",
+      "query": "Tornado warning for Austin TX office (150 employees). Fetch all Austin employees, send emergency SMS to everyone (bypass opt-outs for safety), send push notifications, post to #emergency Slack, email all, call front desk for PA activation, update intranet, track delivery confirmations, report to safety officer.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "hr_onboarding.fetch_employees_by_location",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.batch_send_emergency_sms",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.batch_send_push",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.post_to_slack",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "communication_notify.make_phone_call",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.update_intranet",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.track_deliveries",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.generate_status_report",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "hr_onboarding.fetch_employees_by_location",
+          "communication_notify.batch_send_emergency_sms",
+          "communication_notify.batch_send_push",
+          "communication_notify.post_to_slack",
+          "communication_notify.send_email",
+          "communication_notify.make_phone_call",
+          "communication_notify.update_intranet",
+          "communication_notify.track_deliveries",
+          "communication_notify.generate_status_report"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P53",
+      "category": "communication_notifications",
+      "query": "Post customer meeting (Zoom recording). Fetch recording, transcribe, identify speakers, extract topics, action items (with owners/dates), and decisions. Generate structured notes, share to #account-acme Slack, create Asana tasks for each action, email all attendees.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "communication_notify.fetch_zoom_recording",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.transcribe_audio",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.identify_speakers",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.extract_topics",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.extract_action_items",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.extract_decisions",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.generate_meeting_notes",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.post_to_slack",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.create_asana_task",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "communication_notify.fetch_zoom_recording",
+          "communication_notify.transcribe_audio",
+          "communication_notify.identify_speakers",
+          "communication_notify.extract_topics",
+          "communication_notify.extract_action_items",
+          "communication_notify.extract_decisions",
+          "communication_notify.generate_meeting_notes",
+          "communication_notify.post_to_slack",
+          "support_ticketing.create_asana_task",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P54",
+      "category": "communication_notifications",
+      "query": "Product announcement across email, SMS, push, social, and in-app banner. Segment audience (VIP gets early access 24h before general). Create content for each channel. A/B test email subject lines (50/50). Schedule VIP first, then general. Set up tracking for opens/clicks. Generate campaign dashboard.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "communication_notify.segment_audience",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.create_email_content",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.create_sms_content",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.create_push_content",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.create_social_posts",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.create_in_app_banner",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.schedule_send",
+            "min_calls": 2,
+            "max_calls": 2
+          },
+          {
+            "tool_id": "communication_notify.configure_ab_test",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.setup_tracking",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.create_campaign_dashboard",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "communication_notify.segment_audience",
+          "communication_notify.create_email_content",
+          "communication_notify.create_sms_content",
+          "communication_notify.create_push_content",
+          "communication_notify.create_social_posts",
+          "communication_notify.create_in_app_banner",
+          "communication_notify.schedule_send",
+          "communication_notify.configure_ab_test",
+          "monitoring_observability.setup_tracking",
+          "communication_notify.create_campaign_dashboard"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P55",
+      "category": "monitoring_observability",
+      "query": "User reports 12s checkout load (target <3s). Fetch the trace, decompose into spans, identify slowest span (inventory: 10.5s), fetch detailed metrics for that service, check recent deployments and known issues, compare to baseline, generate perf report, create JIRA ticket.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "monitoring_observability.fetch_trace",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.decompose_spans",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.identify_slowest",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.fetch_service_metrics",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.check_recent_deployments",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.check_known_issues",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.compare_to_baseline",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.generate_perf_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.create_jira",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "monitoring_observability.fetch_trace",
+          "monitoring_observability.decompose_spans",
+          "monitoring_observability.identify_slowest",
+          "monitoring_observability.fetch_service_metrics",
+          "devops_infra.check_recent_deployments",
+          "monitoring_observability.check_known_issues",
+          "monitoring_observability.compare_to_baseline",
+          "monitoring_observability.generate_perf_report",
+          "support_ticketing.create_jira"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P56",
+      "category": "monitoring_observability",
+      "query": "Test payment service resilience: capture steady-state, inject 2s latency to 10% of requests for 15 min, monitor metrics, verify circuit breaker trips within 30s, verify zero customer errors, capture experiment state, rollback injection, capture recovery, generate report.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.capture_steady_state",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.inject_fault",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.monitor_metrics",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.verify_circuit_breaker",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.verify_retry_logic",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.check_customer_errors",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.capture_experiment_state",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.rollback_fault",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.wait",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.capture_recovery_state",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.generate_chaos_report",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.capture_steady_state",
+          "devops_infra.inject_fault",
+          "monitoring_observability.monitor_metrics",
+          "devops_infra.verify_circuit_breaker",
+          "devops_infra.verify_retry_logic",
+          "monitoring_observability.check_customer_errors",
+          "devops_infra.capture_experiment_state",
+          "devops_infra.rollback_fault",
+          "devops_infra.wait",
+          "devops_infra.capture_recovery_state",
+          "devops_infra.generate_chaos_report"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P57",
+      "category": "monitoring_observability",
+      "query": "Canary deploy api-service v2.1 at 5% traffic. Compare canary vs baseline every 5 min for 30 min. Auto-rollback if error rate >2x or p99 latency >3x baseline. If pass: promote 5\u219225\u219250\u2192100%, repeating monitoring at each stage. Notify team at each stage.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.capture_baseline",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.deploy_canary",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.compare_canary_vs_baseline",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.capture_baseline",
+          "devops_infra.deploy_canary",
+          "devops_infra.compare_canary_vs_baseline"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P58",
+      "category": "monitoring_observability",
+      "query": "Compare actual AWS resources against Terraform state. Fetch state file from S3, query actual EC2, security groups, S3 buckets, IAM roles. Compare, identify drift, classify severity (critical: SG changes, high: IAM, medium: tags, low: descriptions). Alert platform team on critical/high. Generate drift report.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.fetch_terraform_state",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.query_actual_ec2",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.query_actual_security_groups",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.query_actual_s3_buckets",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.query_actual_iam_roles",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.compare_resources",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.identify_drift",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.classify_severity",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.generate_drift_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.fetch_terraform_state",
+          "devops_infra.query_actual_ec2",
+          "devops_infra.query_actual_security_groups",
+          "devops_infra.query_actual_s3_buckets",
+          "devops_infra.query_actual_iam_roles",
+          "devops_infra.compare_resources",
+          "devops_infra.identify_drift",
+          "devops_infra.classify_severity",
+          "devops_infra.generate_drift_report",
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P59",
+      "category": "monitoring_observability",
+      "query": "After incident INC-001 is resolved, automate post-mortem: gather incident timeline, Slack war room history, deployment logs, monitoring metrics, on-call escalation history. Analyze root cause, calculate impact, generate post-mortem draft, schedule review meeting, extract action items as JIRA tickets, share document.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "monitoring_observability.fetch_incident_timeline",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.fetch_slack_history",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.fetch_deployment_logs",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.fetch_metrics",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.fetch_escalation_history",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.analyze_root_cause",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.calculate_impact",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.generate_postmortem",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.schedule_meeting",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.extract_action_items",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.create_jira",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.share_document",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "monitoring_observability.fetch_incident_timeline",
+          "communication_notify.fetch_slack_history",
+          "devops_infra.fetch_deployment_logs",
+          "monitoring_observability.fetch_metrics",
+          "monitoring_observability.fetch_escalation_history",
+          "monitoring_observability.analyze_root_cause",
+          "monitoring_observability.calculate_impact",
+          "monitoring_observability.generate_postmortem",
+          "communication_notify.schedule_meeting",
+          "communication_notify.extract_action_items",
+          "support_ticketing.create_jira",
+          "communication_notify.share_document"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P60",
+      "category": "monitoring_observability",
+      "query": "Monitor ~200 active support tickets against SLA (P1:1h, P2:4h, P3:24h, P4:72h). For each: calculate elapsed time vs target, at 80%: warn agent, at 95%: escalate to team lead, at 100%: mark breached + escalate to manager. Aggregate metrics, log status.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "support_ticketing.fetch_active_tickets",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.calc_elapsed",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.get_sla_target",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.calc_sla_pct",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.aggregate_sla_metrics",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "support_ticketing.log_sla_status",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "support_ticketing.fetch_active_tickets",
+          "support_ticketing.calc_elapsed",
+          "support_ticketing.get_sla_target",
+          "support_ticketing.calc_sla_pct",
+          "support_ticketing.aggregate_sla_metrics",
+          "support_ticketing.log_sla_status"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P61",
+      "category": "tool_disambiguation",
+      "query": "notify the customer about their order",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "communication_notify.fetch_notification_prefs",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.resolve_notification_channel",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_sms",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.create_in_app_notification",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "communication_notify.fetch_notification_prefs",
+          "communication_notify.resolve_notification_channel",
+          "communication_notify.send_sms",
+          "communication_notify.create_in_app_notification"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P62",
+      "category": "tool_disambiguation",
+      "query": "create a record for the new partner company TechCo",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "crm_sales.create_crm_account",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "crm_sales.create_crm_account"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P63",
+      "category": "tool_disambiguation",
+      "query": "search for the invoice from Acme Corp last month",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "data_integration.search_documents",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "data_integration.search_documents"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P64",
+      "category": "tool_disambiguation",
+      "query": "Update the billing address for Acme Corp",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.update_billing_address",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.update_billing_address"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P65",
+      "category": "tool_disambiguation",
+      "query": "Send the customer a reminder about their appointment tomorrow",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "communication_notify.send_email"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P66",
+      "category": "tool_disambiguation",
+      "query": "Get the customer's order history",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.get_order_history",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.get_order_history"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P67",
+      "category": "tool_disambiguation",
+      "query": "Remove the product from the catalog",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "ecommerce_fulfillment.deactivate_product",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "ecommerce_fulfillment.deactivate_product"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P68",
+      "category": "error_recovery_fallback",
+      "query": "Mobile dashboard loads data from 4 services (profile, financial, recommendations, notifications) within a 5-second budget. Fire all in parallel with individual timeouts. If any service times out: try cache, if cache miss: use placeholder. Always return dashboard within 5s. Log all timeout events.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.call_async",
+            "min_calls": 4,
+            "max_calls": 4
+          },
+          {
+            "tool_id": "devops_infra.wait_all",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.build_dashboard",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.log_timeouts",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.call_async",
+          "devops_infra.wait_all",
+          "monitoring_observability.build_dashboard",
+          "monitoring_observability.log_timeouts"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P69",
+      "category": "error_recovery_fallback",
+      "query": "Sending transactional email but service returns 503. Retry up to 5 times with exponential backoff (1s, 2s, 4s, 8s, 16s \u00b110% jitter). If all fail: queue for async delivery, notify ops, ensure eventual delivery.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 6,
+            "max_calls": 6
+          },
+          {
+            "tool_id": "devops_infra.wait",
+            "min_calls": 5,
+            "max_calls": 5
+          },
+          {
+            "tool_id": "communication_notify.notify_ops",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.log_retry_attempt",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "communication_notify.send_email",
+          "devops_infra.wait",
+          "communication_notify.notify_ops",
+          "monitoring_observability.log_retry_attempt"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P70",
+      "category": "error_recovery_fallback",
+      "query": "Recommendation engine degraded. Check latency: if <500ms normal (full ML model), if >1s use simplified rules, if >2s use cache, if >3s or cache stale return bestsellers. Always keep feature available. Log degradation level.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.check_feature_flag",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.measure_service_health",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.determine_degradation_level",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.log_degradation",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.check_feature_flag",
+          "monitoring_observability.measure_service_health",
+          "devops_infra.determine_degradation_level",
+          "monitoring_observability.log_degradation"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P71",
+      "category": "error_recovery_fallback",
+      "query": "Processing an order involves 4 steps: (1) charge payment, (2) reserve inventory, (3) create shipment, (4) send confirmation email. Step 3 fails (warehouse API down). The system must: rollback step 2 (release inventory), rollback step 1 (refund payment), log the failure, notify the customer that the order could not be completed, and create a retry task.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.process_payment",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.reserve_inventory",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.create_shipment",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.release_inventory",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.refund_payment",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "ecommerce_fulfillment.update_order_status",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.send_email",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.create_retry_task",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.log_failure",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.process_payment",
+          "ecommerce_fulfillment.reserve_inventory",
+          "ecommerce_fulfillment.create_shipment",
+          "ecommerce_fulfillment.release_inventory",
+          "finance_billing.refund_payment",
+          "ecommerce_fulfillment.update_order_status",
+          "communication_notify.send_email",
+          "devops_infra.create_retry_task",
+          "monitoring_observability.log_failure"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P72",
+      "category": "error_recovery_fallback",
+      "query": "The pricing service is called to get real-time pricing. The circuit breaker has tracked 15 failures in the last minute (threshold: 10). The circuit is now OPEN. The system must: check circuit breaker state, since OPEN: skip the real-time call, use cached pricing (last known good), if cache is stale (>30 min): use base catalog pricing, log the circuit breaker event, schedule a health check probe in 30 seconds (half-open state), if probe succeeds: close circuit.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.check_circuit_breaker",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_cached_pricing",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.return_cached_pricing",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.log_circuit_breaker_event",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.schedule_health_probe",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.check_circuit_breaker",
+          "finance_billing.fetch_cached_pricing",
+          "finance_billing.return_cached_pricing",
+          "monitoring_observability.log_circuit_breaker_event",
+          "devops_infra.schedule_health_probe"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P73",
+      "category": "versioning_catalog_resilience",
+      "query": "Fetching transaction history. Three API versions exist: v3 (latest, new fields, new auth), v2 (stable, widely used), v1 (deprecated, sunset in 3 months). Client is an older integration last updated 6 months ago. Router must: check version availability, determine client compatibility, select v2 (stable + compatible), fetch data, normalize response to common schema, log which version was used.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.check_api_versions",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.determine_client_compatibility",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.select_best_version",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_transactions_v2",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "data_integration.normalize_response",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "monitoring_observability.log_api_call",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.check_api_versions",
+          "devops_infra.determine_client_compatibility",
+          "devops_infra.select_best_version",
+          "finance_billing.fetch_transactions_v2",
+          "data_integration.normalize_response",
+          "monitoring_observability.log_api_call"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P74",
+      "category": "versioning_catalog_resilience",
+      "query": "The tool catalog was updated overnight. The tool previously named send_notification_email has been renamed to dispatch_email_notification. A workflow that references the old name must: detect the tool is missing, search for equivalent tools by description/capability, find the renamed tool, use it with the same parameters, log a deprecation warning.",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "devops_infra.lookup_tool",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.search_tools_by_capability",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.verify_parameter_compatibility",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "communication_notify.dispatch_email_notification",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "devops_infra.log_deprecation_warning",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "devops_infra.lookup_tool",
+          "devops_infra.search_tools_by_capability",
+          "devops_infra.verify_parameter_compatibility",
+          "communication_notify.dispatch_email_notification",
+          "devops_infra.log_deprecation_warning"
+        ],
+        "should_clarify": false
+      }
+    },
+    {
+      "id": "P75",
+      "category": "versioning_catalog_resilience",
+      "query": "Run December month-end close: match all ledger entries to Stripe payments, flag discrepancies over $100, generate reconciliation report, send for approval, and lock the period when approved",
+      "expected": {
+        "tools_required": [
+          {
+            "tool_id": "finance_billing.fetch_ledger",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_stripe_transactions",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.match_transactions",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.identify_discrepancies",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_invoices",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.fetch_purchase_orders",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "finance_billing.generate_reconciliation_report",
+            "min_calls": 1,
+            "max_calls": 1
+          },
+          {
+            "tool_id": "compliance_legal.send_for_approval",
+            "min_calls": 1,
+            "max_calls": 1
+          }
+        ],
+        "forbidden": [],
+        "allow_any_of": [],
+        "order": [
+          "finance_billing.fetch_ledger",
+          "finance_billing.fetch_stripe_transactions",
+          "finance_billing.match_transactions",
+          "finance_billing.identify_discrepancies",
+          "finance_billing.fetch_invoices",
+          "finance_billing.fetch_purchase_orders",
+          "finance_billing.generate_reconciliation_report",
+          "compliance_legal.send_for_approval"
+        ],
+        "should_clarify": false
+      }
+    }
+  ]
+}

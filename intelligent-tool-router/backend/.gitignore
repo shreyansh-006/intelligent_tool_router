@@ -1,0 +1,11 @@
+
+# packaging build artifacts
+*.egg-info/
+build/
+harness/runs/
+
+# real secrets — never commit. .env.example is the only tracked template.
+.env
+.env.live
+.env.local
+*.crt

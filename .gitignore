@@ -1,0 +1,51 @@
+# python
+**/venv/
+**/__pycache__/
+*.pyc
+**/.pytest_cache/
+**/*.egg-info/
+**/build/
+intelligent-tool-router/backend/chroma_data/
+intelligent-tool-router/backend/harness/runs/
+
+# node
+**/node_modules/
+**/dist/
+**/dist-ssr/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+logs
+
+# secrets / local (never commit; .env.example is the tracked template)
+.env
+.env.*
+!.env.example
+*.local
+*.crt
+*.key
+*.pem
+**/certs/
+
+# playwright artifacts (docs/*.png ARE committed as demo screenshots)
+**/e2e/*.png
+.playwright-mcp/
+mcp-*.png
+
+# editor / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# open Office lock files
+~$*.pptx
+~$*.docx
+~$*.xlsx

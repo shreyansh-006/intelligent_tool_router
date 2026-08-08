@@ -1,0 +1,14 @@
+{
+  "_optimizer": {
+    "apply_dedup": true,
+    "apply_version": true,
+    "avg_selected": 2.86,
+    "fitness": 0.9429,
+    "lambda": 0.02,
+    "recall": 1.0,
+    "shortlist_n": 3,
+    "variants_swept": 48
+  },
+  "max_examples_per_tool": 1,
+  "order_candidates_by": "score"
+}

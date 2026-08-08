@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intelligent-tool-router"
+version = "1.1.0"
+description = "Universal AI-native routing middleware for large tool catalogs — SDK + HTTP gateway + MCP server + OpenAI/Anthropic/LangChain adapters"
+requires-python = ">=3.9"
+readme = "README.md"
+# The CORE engine is stdlib-only by design (offline, deterministic, $0).
+# Everything below is an OPT-IN extra — `pip install intelligent-tool-router`
+# gives you the router and SDK with no third-party dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "pydantic>=2", "pydantic-settings>=2"]
+st = ["sentence-transformers>=2.2", "rank-bm25>=0.2"]
+llm = ["boto3>=1.34", "anthropic>=0.39", "openai>=1.40", "google-generativeai>=0.8"]
+mcp = ["mcp>=1.0"]
+tui = ["rich>=13.0"]   # rich terminal UI for the interactive test console
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.5", "httpx>=0.27"]
+
+[project.scripts]
+tool-router-serve = "tool_router.cli:serve"    # HTTP gateway (needs [api])
+tool-router-mcp = "tool_router.cli:mcp"         # MCP stdio server (needs [mcp])
+tool-router-eval = "tool_router.cli:evaluate"   # generalized harness
+tool-router-bench = "tool_router.cli:bench"     # scored benchmark
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "tool_router*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

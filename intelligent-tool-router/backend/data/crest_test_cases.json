@@ -1,0 +1,21 @@
+{
+  "suite": "crest-extended",
+  "catalog": "crest_tool_catalog.json",
+  "note": "Derived from the CREST 53-tool dataset examples. Tier 1 = semantic single-tool (keyword-avoiding), Tier 2 = multi-tool chains, Tier 3 = parallel-executable demands.",
+  "cases": [
+    {"id": "CX-01", "tier": 1, "query": "Is it freezing outside in Chicago right now?", "must_include": ["environmental.openweather_current_stats"]},
+    {"id": "CX-02", "tier": 1, "query": "How hot is Mumbai today?", "must_include": ["environmental.openweather_current_stats"]},
+    {"id": "CX-03", "tier": 1, "query": "Check the current price of Ethereum in USD.", "must_include": ["fintech.coinmarketcap_crypto_rate"]},
+    {"id": "CX-04", "tier": 1, "query": "What is the current trading price of Apple stock?", "must_include": ["fintech.alpha_vantage_stock_price"]},
+    {"id": "CX-05", "tier": 1, "query": "Give me a quick summary of the life of Nikola Tesla.", "must_include": ["web_knowledge.wikipedia_summary_fetch"]},
+    {"id": "CX-06", "tier": 1, "query": "Stop the staging server instance i-0abcdef123.", "must_include": ["code_cloud.aws_ec2_instance_state"]},
+    {"id": "CX-07", "tier": 1, "query": "Transcribe the attached voice memo file.", "must_include": ["multimodal_ai.whisper_speech_to_text"]},
+    {"id": "CX-08", "tier": 1, "query": "Calculate driving time between New York and Boston right now.", "must_include": ["environmental.google_maps_distance_matrix"]},
+    {"id": "CX-09", "tier": 1, "query": "What is the current AQI level in New Delhi?", "must_include": ["environmental.air_quality_index_lookup"]},
+    {"id": "CX-10", "tier": 1, "query": "Create a high-priority Jira ticket for the broken checkout page.", "must_include": ["enterprise.jira_create_ticket"]},
+    {"id": "CX-11", "tier": 1, "query": "Get the last 50 error log lines from the web-server container.", "must_include": ["code_cloud.docker_container_logs"]},
+    {"id": "CX-12", "tier": 1, "query": "Generate an image of a red panda wearing a spacesuit on Mars.", "must_include": ["multimodal_ai.dall_e_image_generation"]},
+    {"id": "CX-13", "tier": 2, "query": "Find the status of invoice inv_00912 in Stripe and mail a summary draft to finance.", "must_include": ["fintech.stripe_retrieve_invoice", "communication.gmail_create_draft"]},
+    {"id": "CX-14", "tier": 3, "query": "Check if I have meetings next Tuesday morning, and also get the current price of Bitcoin.", "must_include": ["productivity.google_calendar_check_availability", "fintech.coinmarketcap_crypto_rate"], "parallel": true}
+  ]
+}

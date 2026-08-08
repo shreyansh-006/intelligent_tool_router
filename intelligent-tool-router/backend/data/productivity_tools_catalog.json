@@ -1,0 +1,407 @@
+{
+  "catalog_version": "1.0.0",
+  "generated_for": "Everyday productivity SaaS tools across common productive fields",
+  "source": "hand-authored: Slack, Jira, Google Drive, Zoom, and other widely-used SaaS tools",
+  "routing_profile": "generic_semantic",
+  "tool_count": 23,
+  "clusters": [
+    "messaging",
+    "video_conferencing",
+    "project_tracking",
+    "documents",
+    "developer",
+    "crm",
+    "scheduling",
+    "e_signature",
+    "support"
+  ],
+  "near_duplicate_groups": [
+    ["slack.post_channel_message", "teams.post_channel_message"],
+    ["gdrive.upload_file", "gdrive.create_document"],
+    ["gcal.create_event", "gcal.schedule_meeting"]
+  ],
+  "version_families": [
+    {
+      "family": "jira_create_issue",
+      "current": "jira.create_issue_v2",
+      "deprecated": ["jira.create_issue"]
+    }
+  ],
+  "cross_cluster_traps": [],
+  "tools": [
+    {
+      "id": "slack.post_channel_message",
+      "name": "post_channel_message",
+      "cluster": "messaging",
+      "description": "Post a message to a Slack channel so a whole team can see it.",
+      "capabilities": "Send a broadcast message to a public or private Slack channel, optionally with formatting and mentions.",
+      "side_effects": "write",
+      "tags": ["slack", "chat", "team", "broadcast", "notify"],
+      "examples": [
+        "Post an update to the #engineering channel",
+        "Announce the release in the team Slack channel"
+      ],
+      "parameters": [
+        {"name": "channel", "type": "string", "required": true, "description": "Channel name or id, e.g. '#general'"},
+        {"name": "text", "type": "string", "required": true, "description": "Message body (Slack markdown supported)"}
+      ],
+      "returns": {"type": "object", "fields": ["ts", "channel", "permalink"]}
+    },
+    {
+      "id": "slack.send_direct_message",
+      "name": "send_direct_message",
+      "cluster": "messaging",
+      "description": "Send a private 1:1 direct message to a single Slack user.",
+      "capabilities": "Deliver a private DM to one person; not visible to a channel.",
+      "side_effects": "write",
+      "tags": ["slack", "chat", "dm", "private", "ping"],
+      "examples": [
+        "DM Priya to ask about the deploy",
+        "Send a private Slack message to my manager"
+      ],
+      "parameters": [
+        {"name": "user", "type": "string", "required": true, "description": "Slack user id or @handle"},
+        {"name": "text", "type": "string", "required": true, "description": "Message body"}
+      ],
+      "returns": {"type": "object", "fields": ["ts", "channel"]}
+    },
+    {
+      "id": "teams.post_channel_message",
+      "name": "post_channel_message",
+      "cluster": "messaging",
+      "description": "Post a message to a Microsoft Teams channel.",
+      "capabilities": "Broadcast a message to a Microsoft Teams channel within a team.",
+      "side_effects": "write",
+      "tags": ["microsoft-teams", "chat", "team", "broadcast"],
+      "examples": ["Post the standup notes to the Teams channel"],
+      "parameters": [
+        {"name": "team_id", "type": "string", "required": true, "description": "Teams team id"},
+        {"name": "channel_id", "type": "string", "required": true, "description": "Channel id within the team"},
+        {"name": "text", "type": "string", "required": true, "description": "Message body"}
+      ],
+      "returns": {"type": "object", "fields": ["message_id"]}
+    },
+    {
+      "id": "zoom.create_meeting",
+      "name": "create_meeting",
+      "cluster": "video_conferencing",
+      "description": "Schedule a Zoom video meeting and get a join link.",
+      "capabilities": "Create a Zoom meeting with a topic, start time, and duration; returns a shareable join URL.",
+      "side_effects": "write",
+      "tags": ["zoom", "video", "call", "meeting", "conference"],
+      "examples": [
+        "Set up a Zoom call for tomorrow at 3pm",
+        "Create a Zoom meeting link for the client demo"
+      ],
+      "parameters": [
+        {"name": "topic", "type": "string", "required": true, "description": "Meeting title"},
+        {"name": "start_time", "type": "string", "required": true, "description": "ISO 8601 start time"},
+        {"name": "duration_minutes", "type": "integer", "required": false, "description": "Length in minutes"}
+      ],
+      "returns": {"type": "object", "fields": ["meeting_id", "join_url", "start_url"]}
+    },
+    {
+      "id": "gmeet.create_meeting",
+      "name": "create_meeting",
+      "cluster": "video_conferencing",
+      "description": "Create a Google Meet video conference link.",
+      "capabilities": "Generate a Google Meet link for a video call.",
+      "side_effects": "write",
+      "tags": ["google-meet", "video", "call", "conference"],
+      "examples": ["Get a Google Meet link for the 1:1"],
+      "parameters": [
+        {"name": "title", "type": "string", "required": true, "description": "Meeting title"},
+        {"name": "start_time", "type": "string", "required": false, "description": "ISO 8601 start time"}
+      ],
+      "returns": {"type": "object", "fields": ["meet_url", "event_id"]}
+    },
+    {
+      "id": "jira.create_issue",
+      "name": "create_issue",
+      "cluster": "project_tracking",
+      "description": "DEPRECATED. Create a Jira issue (legacy v1 endpoint). Use create_issue_v2.",
+      "capabilities": "Legacy Jira issue creation. Superseded by the v2 endpoint.",
+      "side_effects": "write",
+      "deprecated": true,
+      "replaced_by": "jira.create_issue_v2",
+      "tags": ["jira", "ticket", "issue", "legacy"],
+      "examples": ["Open a Jira ticket for the login bug"],
+      "parameters": [
+        {"name": "project", "type": "string", "required": true, "description": "Project key, e.g. 'ENG'"},
+        {"name": "summary", "type": "string", "required": true, "description": "Issue summary"}
+      ],
+      "returns": {"type": "object", "fields": ["issue_key"]}
+    },
+    {
+      "id": "jira.create_issue_v2",
+      "name": "create_issue_v2",
+      "cluster": "project_tracking",
+      "description": "Create a Jira issue (current v2 endpoint) with fields, labels, and assignee.",
+      "capabilities": "Create a Jira ticket/issue with type, summary, description, assignee, and labels.",
+      "side_effects": "write",
+      "replaces": "jira.create_issue",
+      "tags": ["jira", "ticket", "issue", "bug", "task", "backlog"],
+      "examples": [
+        "File a Jira bug for the checkout crash and assign it to me",
+        "Create a Jira task in the ENG project"
+      ],
+      "parameters": [
+        {"name": "project", "type": "string", "required": true, "description": "Project key, e.g. 'ENG'"},
+        {"name": "issue_type", "type": "string", "required": true, "description": "Bug | Task | Story | Epic"},
+        {"name": "summary", "type": "string", "required": true, "description": "Issue summary"},
+        {"name": "assignee", "type": "string", "required": false, "description": "Account id or email"}
+      ],
+      "returns": {"type": "object", "fields": ["issue_key", "url"]}
+    },
+    {
+      "id": "jira.search_issues",
+      "name": "search_issues",
+      "cluster": "project_tracking",
+      "description": "Search Jira issues using JQL and return matching tickets.",
+      "capabilities": "Query Jira with JQL to find issues by status, assignee, project, or text.",
+      "side_effects": "read",
+      "tags": ["jira", "search", "jql", "tickets", "query"],
+      "examples": ["Find all open Jira bugs assigned to me"],
+      "parameters": [
+        {"name": "jql", "type": "string", "required": true, "description": "Jira Query Language expression"}
+      ],
+      "returns": {"type": "object", "fields": ["issues", "total"]}
+    },
+    {
+      "id": "asana.create_task",
+      "name": "create_task",
+      "cluster": "project_tracking",
+      "description": "Create a task in an Asana project with a due date and assignee.",
+      "capabilities": "Add a task to an Asana project, set assignee, due date, and notes.",
+      "side_effects": "write",
+      "tags": ["asana", "task", "todo", "project", "assign"],
+      "examples": ["Add an Asana task to write the launch blog post, due Friday"],
+      "parameters": [
+        {"name": "project_id", "type": "string", "required": true, "description": "Asana project id"},
+        {"name": "name", "type": "string", "required": true, "description": "Task name"},
+        {"name": "due_on", "type": "string", "required": false, "description": "YYYY-MM-DD due date"}
+      ],
+      "returns": {"type": "object", "fields": ["task_id", "permalink_url"]}
+    },
+    {
+      "id": "trello.create_card",
+      "name": "create_card",
+      "cluster": "project_tracking",
+      "description": "Create a card on a Trello board list.",
+      "capabilities": "Add a Trello card to a list with a title and description.",
+      "side_effects": "write",
+      "tags": ["trello", "card", "kanban", "board"],
+      "examples": ["Add a Trello card to the To Do list"],
+      "parameters": [
+        {"name": "list_id", "type": "string", "required": true, "description": "Target list id"},
+        {"name": "title", "type": "string", "required": true, "description": "Card title"}
+      ],
+      "returns": {"type": "object", "fields": ["card_id", "url"]}
+    },
+    {
+      "id": "gdrive.upload_file",
+      "name": "upload_file",
+      "cluster": "documents",
+      "description": "Upload a local file to Google Drive and get a shareable link.",
+      "capabilities": "Upload binary/file content to a Google Drive folder and return a link.",
+      "side_effects": "write",
+      "tags": ["google-drive", "upload", "file", "storage", "share"],
+      "examples": ["Upload the signed contract PDF to Google Drive"],
+      "parameters": [
+        {"name": "file_path", "type": "string", "required": true, "description": "Path or content reference to upload"},
+        {"name": "folder_id", "type": "string", "required": false, "description": "Destination folder id"}
+      ],
+      "returns": {"type": "object", "fields": ["file_id", "web_view_link"]}
+    },
+    {
+      "id": "gdrive.create_document",
+      "name": "create_document",
+      "cluster": "documents",
+      "description": "Create a new Google Doc from text content in Google Drive.",
+      "capabilities": "Create a Google Docs document and return a link (a Drive file of type document).",
+      "side_effects": "write",
+      "tags": ["google-drive", "google-docs", "document", "create", "storage"],
+      "examples": ["Create a Google Doc with the meeting notes"],
+      "parameters": [
+        {"name": "title", "type": "string", "required": true, "description": "Document title"},
+        {"name": "content", "type": "string", "required": false, "description": "Initial body text"}
+      ],
+      "returns": {"type": "object", "fields": ["file_id", "web_view_link"]}
+    },
+    {
+      "id": "gdrive.share_file",
+      "name": "share_file",
+      "cluster": "documents",
+      "description": "Share an existing Google Drive file with a person or grant link access.",
+      "capabilities": "Grant a user read/write permission on a Drive file, or make it link-shareable.",
+      "side_effects": "write",
+      "tags": ["google-drive", "share", "permission", "access"],
+      "examples": ["Share the budget sheet with finance@corp.com"],
+      "parameters": [
+        {"name": "file_id", "type": "string", "required": true, "description": "Drive file id"},
+        {"name": "email", "type": "string", "required": false, "description": "Grantee email (omit for link access)"},
+        {"name": "role", "type": "string", "required": false, "description": "reader | writer | commenter"}
+      ],
+      "returns": {"type": "object", "fields": ["permission_id"]}
+    },
+    {
+      "id": "notion.create_page",
+      "name": "create_page",
+      "cluster": "documents",
+      "description": "Create a Notion page under a parent page or database.",
+      "capabilities": "Add a Notion page with title and rich-text blocks.",
+      "side_effects": "write",
+      "tags": ["notion", "page", "wiki", "notes", "document"],
+      "examples": ["Create a Notion page for the project retro"],
+      "parameters": [
+        {"name": "parent_id", "type": "string", "required": true, "description": "Parent page or database id"},
+        {"name": "title", "type": "string", "required": true, "description": "Page title"}
+      ],
+      "returns": {"type": "object", "fields": ["page_id", "url"]}
+    },
+    {
+      "id": "confluence.create_page",
+      "name": "create_page",
+      "cluster": "documents",
+      "description": "Create a Confluence wiki page in a space.",
+      "capabilities": "Publish a Confluence page with storage-format body into a space.",
+      "side_effects": "write",
+      "tags": ["confluence", "wiki", "page", "documentation"],
+      "examples": ["Publish the runbook to Confluence"],
+      "parameters": [
+        {"name": "space_key", "type": "string", "required": true, "description": "Confluence space key"},
+        {"name": "title", "type": "string", "required": true, "description": "Page title"},
+        {"name": "body", "type": "string", "required": false, "description": "Page body"}
+      ],
+      "returns": {"type": "object", "fields": ["page_id", "url"]}
+    },
+    {
+      "id": "github.create_pull_request",
+      "name": "create_pull_request",
+      "cluster": "developer",
+      "description": "Open a GitHub pull request from a head branch into a base branch.",
+      "capabilities": "Create a PR with title and body, from head into base branch of a repo.",
+      "side_effects": "write",
+      "tags": ["github", "pull-request", "pr", "code-review", "git"],
+      "examples": ["Open a PR from feature/login into main"],
+      "parameters": [
+        {"name": "repo", "type": "string", "required": true, "description": "owner/name"},
+        {"name": "head", "type": "string", "required": true, "description": "Source branch"},
+        {"name": "base", "type": "string", "required": true, "description": "Target branch"},
+        {"name": "title", "type": "string", "required": true, "description": "PR title"}
+      ],
+      "returns": {"type": "object", "fields": ["number", "html_url"]}
+    },
+    {
+      "id": "github.create_issue",
+      "name": "create_issue",
+      "cluster": "developer",
+      "description": "Create a GitHub issue in a repository.",
+      "capabilities": "Open a GitHub issue with title, body, and labels.",
+      "side_effects": "write",
+      "tags": ["github", "issue", "bug", "tracking", "git"],
+      "examples": ["File a GitHub issue about the flaky test"],
+      "parameters": [
+        {"name": "repo", "type": "string", "required": true, "description": "owner/name"},
+        {"name": "title", "type": "string", "required": true, "description": "Issue title"},
+        {"name": "body", "type": "string", "required": false, "description": "Issue body"}
+      ],
+      "returns": {"type": "object", "fields": ["number", "html_url"]}
+    },
+    {
+      "id": "salesforce.create_lead",
+      "name": "create_lead",
+      "cluster": "crm",
+      "description": "Create a new lead record in Salesforce CRM.",
+      "capabilities": "Insert a Salesforce Lead with name, company, and contact details.",
+      "side_effects": "write",
+      "tags": ["salesforce", "crm", "lead", "sales", "pipeline"],
+      "examples": ["Add a new Salesforce lead for Acme Corp"],
+      "parameters": [
+        {"name": "last_name", "type": "string", "required": true, "description": "Lead last name"},
+        {"name": "company", "type": "string", "required": true, "description": "Company name"},
+        {"name": "email", "type": "string", "required": false, "description": "Contact email"}
+      ],
+      "returns": {"type": "object", "fields": ["lead_id"]}
+    },
+    {
+      "id": "hubspot.create_contact",
+      "name": "create_contact",
+      "cluster": "crm",
+      "description": "Create a contact in HubSpot CRM.",
+      "capabilities": "Add a HubSpot contact with email and properties.",
+      "side_effects": "write",
+      "tags": ["hubspot", "crm", "contact", "marketing"],
+      "examples": ["Add jane@acme.com as a HubSpot contact"],
+      "parameters": [
+        {"name": "email", "type": "string", "required": true, "description": "Contact email"},
+        {"name": "firstname", "type": "string", "required": false, "description": "First name"}
+      ],
+      "returns": {"type": "object", "fields": ["contact_id"]}
+    },
+    {
+      "id": "gcal.create_event",
+      "name": "create_event",
+      "cluster": "scheduling",
+      "description": "Create a Google Calendar event with attendees and a time slot.",
+      "capabilities": "Add a calendar event with title, start/end, and invitees.",
+      "side_effects": "write",
+      "tags": ["google-calendar", "event", "schedule", "invite", "meeting"],
+      "examples": ["Put a 30-min sync on my calendar Thursday at 10am"],
+      "parameters": [
+        {"name": "title", "type": "string", "required": true, "description": "Event title"},
+        {"name": "start", "type": "string", "required": true, "description": "ISO 8601 start"},
+        {"name": "end", "type": "string", "required": true, "description": "ISO 8601 end"},
+        {"name": "attendees", "type": "array", "required": false, "description": "Invitee emails"}
+      ],
+      "returns": {"type": "object", "fields": ["event_id", "html_link"]}
+    },
+    {
+      "id": "gcal.schedule_meeting",
+      "name": "schedule_meeting",
+      "cluster": "scheduling",
+      "description": "Schedule a meeting on Google Calendar and invite attendees.",
+      "capabilities": "Create a calendar meeting event and send invites to attendees.",
+      "side_effects": "write",
+      "tags": ["google-calendar", "meeting", "schedule", "invite"],
+      "examples": ["Schedule a meeting with the executives and invite them"],
+      "parameters": [
+        {"name": "title", "type": "string", "required": true, "description": "Meeting title"},
+        {"name": "start", "type": "string", "required": true, "description": "ISO 8601 start"},
+        {"name": "attendees", "type": "array", "required": false, "description": "Invitee emails"}
+      ],
+      "returns": {"type": "object", "fields": ["event_id", "html_link"]}
+    },
+    {
+      "id": "docusign.send_envelope",
+      "name": "send_envelope",
+      "cluster": "e_signature",
+      "description": "Send a document for e-signature via DocuSign.",
+      "capabilities": "Create and send a DocuSign envelope with signers and a document.",
+      "side_effects": "write",
+      "tags": ["docusign", "e-signature", "sign", "contract", "agreement"],
+      "examples": ["Send the NDA to the vendor for signature"],
+      "parameters": [
+        {"name": "document_id", "type": "string", "required": true, "description": "Reference to the document to sign"},
+        {"name": "signer_email", "type": "string", "required": true, "description": "Signer email"}
+      ],
+      "returns": {"type": "object", "fields": ["envelope_id", "status"]}
+    },
+    {
+      "id": "zendesk.create_ticket",
+      "name": "create_ticket",
+      "cluster": "support",
+      "description": "Create a customer support ticket in Zendesk.",
+      "capabilities": "Open a Zendesk support ticket with subject, description, and priority.",
+      "side_effects": "write",
+      "tags": ["zendesk", "support", "ticket", "customer", "helpdesk"],
+      "examples": ["Open a Zendesk ticket for the customer's billing complaint"],
+      "parameters": [
+        {"name": "subject", "type": "string", "required": true, "description": "Ticket subject"},
+        {"name": "description", "type": "string", "required": true, "description": "Issue description"},
+        {"name": "priority", "type": "string", "required": false, "description": "low | normal | high | urgent"}
+      ],
+      "returns": {"type": "object", "fields": ["ticket_id", "url"]}
+    }
+  ]
+}

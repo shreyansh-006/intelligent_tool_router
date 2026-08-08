@@ -1,0 +1,493 @@
+{
+  "accuracy": 1.0,
+  "avg_routed_tokens": 259.0,
+  "by_category": {
+    "backward_compat": {
+      "passed": 3,
+      "total": 3
+    },
+    "clarification": {
+      "passed": 2,
+      "total": 2
+    },
+    "cross_cluster": {
+      "passed": 3,
+      "total": 3
+    },
+    "deduplication": {
+      "passed": 3,
+      "total": 3
+    },
+    "fallback_widening": {
+      "passed": 3,
+      "total": 3
+    },
+    "multi_tool_ordered": {
+      "passed": 4,
+      "total": 4
+    },
+    "negative_out_of_scope": {
+      "passed": 2,
+      "total": 2
+    },
+    "positional_bias": {
+      "passed": 2,
+      "total": 2
+    },
+    "repeat_count": {
+      "passed": 2,
+      "total": 2
+    },
+    "scope_overlap": {
+      "passed": 2,
+      "total": 2
+    },
+    "single_tool": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "cases": 29,
+  "cases_detail": [
+    {
+      "category": "single_tool",
+      "clarify": false,
+      "id": "TC-101",
+      "passed": true,
+      "plan": [
+        "fin.get_revenue_report"
+      ],
+      "reasons": [],
+      "routed_tokens": 194,
+      "selected_tools": [
+        "fin.get_revenue_report"
+      ]
+    },
+    {
+      "category": "single_tool",
+      "clarify": false,
+      "id": "TC-102",
+      "passed": true,
+      "plan": [
+        "it.restart_service"
+      ],
+      "reasons": [],
+      "routed_tokens": 150,
+      "selected_tools": [
+        "it.restart_service"
+      ]
+    },
+    {
+      "category": "single_tool",
+      "clarify": false,
+      "id": "TC-103",
+      "passed": true,
+      "plan": [
+        "cal.find_available_slots"
+      ],
+      "reasons": [],
+      "routed_tokens": 141,
+      "selected_tools": [
+        "cal.find_available_slots"
+      ]
+    },
+    {
+      "category": "multi_tool_ordered",
+      "clarify": false,
+      "id": "TC-201",
+      "passed": true,
+      "plan": [
+        "fin.get_revenue_report",
+        "bi.generate_chart",
+        "comm.send_email_with_attachment"
+      ],
+      "reasons": [],
+      "routed_tokens": 617,
+      "selected_tools": [
+        "fin.get_revenue_report",
+        "bi.generate_chart",
+        "comm.send_email_with_attachment"
+      ]
+    },
+    {
+      "category": "multi_tool_ordered",
+      "clarify": false,
+      "id": "TC-202",
+      "passed": true,
+      "plan": [
+        "bi.run_sql_query",
+        "crm.get_customer",
+        "data.export_to_excel",
+        "bi.export_dashboard",
+        "doc.upload_file"
+      ],
+      "reasons": [],
+      "routed_tokens": 716,
+      "selected_tools": [
+        "bi.run_sql_query",
+        "bi.export_dashboard",
+        "data.export_to_excel",
+        "crm.get_customer",
+        "doc.upload_file"
+      ]
+    },
+    {
+      "category": "multi_tool_ordered",
+      "clarify": false,
+      "id": "TC-203",
+      "passed": true,
+      "plan": [
+        "crm.get_customer",
+        "fin.create_invoice_v2",
+        "legal.request_signature"
+      ],
+      "reasons": [],
+      "routed_tokens": 511,
+      "selected_tools": [
+        "fin.create_invoice_v2",
+        "crm.get_customer",
+        "legal.request_signature"
+      ]
+    },
+    {
+      "category": "multi_tool_ordered",
+      "clarify": false,
+      "id": "TC-204",
+      "passed": true,
+      "plan": [
+        "hr.lookup_employee",
+        "hr.submit_expense_reimbursement"
+      ],
+      "reasons": [],
+      "routed_tokens": 318,
+      "selected_tools": [
+        "hr.submit_expense_reimbursement",
+        "hr.lookup_employee"
+      ]
+    },
+    {
+      "category": "deduplication",
+      "clarify": false,
+      "id": "TC-301",
+      "passed": true,
+      "plan": [
+        "user.get_user"
+      ],
+      "reasons": [],
+      "routed_tokens": 149,
+      "selected_tools": [
+        "user.get_user"
+      ]
+    },
+    {
+      "category": "deduplication",
+      "clarify": false,
+      "id": "TC-302",
+      "passed": true,
+      "plan": [
+        "bi.get_metric_timeseries",
+        "bi.generate_chart"
+      ],
+      "reasons": [],
+      "routed_tokens": 354,
+      "selected_tools": [
+        "bi.get_metric_timeseries",
+        "bi.generate_chart"
+      ]
+    },
+    {
+      "category": "deduplication",
+      "clarify": false,
+      "id": "TC-303",
+      "passed": true,
+      "plan": [
+        "crm.get_sales_pipeline",
+        "data.export_to_csv",
+        "bi.export_dashboard"
+      ],
+      "reasons": [],
+      "routed_tokens": 370,
+      "selected_tools": [
+        "bi.export_dashboard",
+        "data.export_to_csv",
+        "crm.get_sales_pipeline"
+      ]
+    },
+    {
+      "category": "repeat_count",
+      "clarify": false,
+      "id": "TC-401",
+      "passed": true,
+      "plan": [
+        "comm.send_email",
+        "comm.send_email",
+        "comm.send_email"
+      ],
+      "reasons": [],
+      "routed_tokens": 175,
+      "selected_tools": [
+        "comm.send_email"
+      ]
+    },
+    {
+      "category": "repeat_count",
+      "clarify": false,
+      "id": "TC-402",
+      "passed": true,
+      "plan": [
+        "it.restart_service",
+        "it.restart_service",
+        "it.restart_service"
+      ],
+      "reasons": [],
+      "routed_tokens": 150,
+      "selected_tools": [
+        "it.restart_service"
+      ]
+    },
+    {
+      "category": "clarification",
+      "clarify": true,
+      "id": "TC-501",
+      "passed": true,
+      "plan": [],
+      "reasons": [],
+      "routed_tokens": 1,
+      "selected_tools": []
+    },
+    {
+      "category": "clarification",
+      "clarify": true,
+      "id": "TC-502",
+      "passed": true,
+      "plan": [],
+      "reasons": [],
+      "routed_tokens": 1,
+      "selected_tools": []
+    },
+    {
+      "category": "fallback_widening",
+      "clarify": false,
+      "id": "TC-601",
+      "passed": true,
+      "plan": [
+        "hr.get_employee_record"
+      ],
+      "reasons": [],
+      "routed_tokens": 159,
+      "selected_tools": [
+        "hr.get_employee_record"
+      ]
+    },
+    {
+      "category": "fallback_widening",
+      "clarify": false,
+      "id": "TC-602",
+      "passed": true,
+      "plan": [
+        "legal.get_contract",
+        "bi.export_dashboard",
+        "comm.send_email_with_attachment"
+      ],
+      "reasons": [],
+      "routed_tokens": 471,
+      "selected_tools": [
+        "bi.export_dashboard",
+        "legal.get_contract",
+        "comm.send_email_with_attachment"
+      ]
+    },
+    {
+      "category": "fallback_widening",
+      "clarify": false,
+      "id": "TC-603",
+      "passed": true,
+      "plan": [
+        "crm.get_customer",
+        "it.open_incident"
+      ],
+      "reasons": [],
+      "routed_tokens": 297,
+      "selected_tools": [
+        "crm.get_customer",
+        "it.open_incident"
+      ]
+    },
+    {
+      "category": "backward_compat",
+      "clarify": false,
+      "id": "TC-701",
+      "passed": true,
+      "plan": [
+        "crm.get_customer",
+        "fin.create_invoice_v2"
+      ],
+      "reasons": [],
+      "routed_tokens": 368,
+      "selected_tools": [
+        "fin.create_invoice_v2",
+        "crm.get_customer"
+      ]
+    },
+    {
+      "category": "backward_compat",
+      "clarify": false,
+      "id": "TC-702",
+      "passed": true,
+      "plan": [
+        "fin.create_invoice"
+      ],
+      "reasons": [],
+      "routed_tokens": 210,
+      "selected_tools": [
+        "fin.create_invoice"
+      ]
+    },
+    {
+      "category": "backward_compat",
+      "clarify": true,
+      "id": "TC-703",
+      "passed": true,
+      "plan": [],
+      "reasons": [],
+      "routed_tokens": 1,
+      "selected_tools": []
+    },
+    {
+      "category": "negative_out_of_scope",
+      "clarify": false,
+      "id": "TC-801",
+      "passed": true,
+      "plan": [],
+      "reasons": [],
+      "routed_tokens": 1,
+      "selected_tools": []
+    },
+    {
+      "category": "negative_out_of_scope",
+      "clarify": true,
+      "id": "TC-802",
+      "passed": true,
+      "plan": [],
+      "reasons": [],
+      "routed_tokens": 1,
+      "selected_tools": []
+    },
+    {
+      "category": "cross_cluster",
+      "clarify": false,
+      "id": "TC-901",
+      "passed": true,
+      "plan": [
+        "crm.get_customer",
+        "user.get_user",
+        "comm.send_slack_message"
+      ],
+      "reasons": [],
+      "routed_tokens": 416,
+      "selected_tools": [
+        "crm.get_customer",
+        "user.get_user",
+        "comm.send_slack_message"
+      ]
+    },
+    {
+      "category": "cross_cluster",
+      "clarify": false,
+      "id": "TC-902",
+      "passed": true,
+      "plan": [
+        "it.deploy_application",
+        "comm.post_teams_message"
+      ],
+      "reasons": [],
+      "routed_tokens": 330,
+      "selected_tools": [
+        "it.deploy_application",
+        "comm.post_teams_message"
+      ]
+    },
+    {
+      "category": "cross_cluster",
+      "clarify": false,
+      "id": "TC-903",
+      "passed": true,
+      "plan": [
+        "fin.get_pnl_statement",
+        "user.get_user",
+        "bi.export_dashboard",
+        "doc.share_document"
+      ],
+      "reasons": [],
+      "routed_tokens": 615,
+      "selected_tools": [
+        "fin.get_pnl_statement",
+        "bi.export_dashboard",
+        "user.get_user",
+        "doc.share_document"
+      ]
+    },
+    {
+      "category": "positional_bias",
+      "clarify": false,
+      "id": "TC-1001",
+      "passed": true,
+      "plan": [
+        "user.get_user_by_email",
+        "comm.send_email"
+      ],
+      "reasons": [],
+      "routed_tokens": 328,
+      "selected_tools": [
+        "user.get_user_by_email",
+        "comm.send_email"
+      ]
+    },
+    {
+      "category": "positional_bias",
+      "clarify": false,
+      "id": "TC-1002",
+      "passed": true,
+      "plan": [
+        "user.lookup_member"
+      ],
+      "reasons": [],
+      "routed_tokens": 143,
+      "selected_tools": [
+        "user.lookup_member"
+      ]
+    },
+    {
+      "category": "scope_overlap",
+      "clarify": false,
+      "id": "TC-1101",
+      "passed": true,
+      "plan": [
+        "doc.upload_file"
+      ],
+      "reasons": [],
+      "routed_tokens": 143,
+      "selected_tools": [
+        "doc.upload_file"
+      ]
+    },
+    {
+      "category": "scope_overlap",
+      "clarify": false,
+      "id": "TC-1102",
+      "passed": true,
+      "plan": [
+        "storage.upload_to_s3"
+      ],
+      "reasons": [],
+      "routed_tokens": 180,
+      "selected_tools": [
+        "storage.upload_to_s3"
+      ]
+    }
+  ],
+  "catalog_tools": 64,
+  "full_catalog_tokens": 9876,
+  "passed": 29,
+  "token_savings": 0.9738
+}

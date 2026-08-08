@@ -1,0 +1,31 @@
+# Core engine runs on the standard library alone. These power the API server,
+# tests, and OPTIONAL accelerators. Nothing here is required to run the
+# benchmark, guardrail, or mutation harnesses.
+
+# --- API runtime ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2
+
+# --- observability / utils (optional, graceful fallback if absent) ---
+structlog>=24.1
+tiktoken>=0.6
+
+# --- tests ---
+pytest>=8.0
+pytest-asyncio>=0.23
+httpx>=0.27
+
+# --- OPTIONAL accelerators (enable with USE_ST=1). Heavy; not installed by
+#     default. The engine auto-detects and upgrades if present. ---
+# sentence-transformers>=2.7
+# rank-bm25>=0.2.2
+# boto3>=1.34   # only needed if ENABLE_LLM=true + LLM_PROVIDER=bedrock (AWS Bedrock)
+# openai>=1.40  # only needed if ENABLE_LLM=true + LLM_PROVIDER=openai or gateway
+#               #   (gateway = a generic OpenAI-compatible proxy, e.g. an internal
+#               #   Bedrock gateway — see app/router/agents/providers/gateway.py)
+# playwright>=1.45  # only needed to run live_tests/ (live, no-mocking gateway
+#                   #   integration proof — see live_tests/test_gateway_live.py).
+#                   #   Not used by the graded suite at all. After installing,
+#                   #   also run: python -m playwright install chromium

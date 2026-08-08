@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Lets us write `light:` variants (default styling is the dark look; `light:`
+   overrides apply only when the root carries data-theme="light"). */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme {
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --color-ink: #05050a;
+  --color-panel: #0d0d16;
+  --color-panel-2: #12121e;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+
+  --color-accent-violet: #8b5cf6;
+  --color-accent-cyan: #22d3ee;
+  --color-accent-pink: #f472b6;
+
+  --color-side-read: #38bdf8;
+  --color-side-write: #f59e0b;
+}
+
+:root {
+  color-scheme: dark;
+  --color-fg: #e6e6f0;
+}
+
+/* Light theme: overriding the shared `white` token means every existing
+   text-white/50, border-white/10, bg-white/5 … utility across the app
+   (which Tailwind v4 compiles to color-mix(in oklab, var(--color-white) …))
+   automatically repaints as ink-on-paper instead of paper-on-ink — no
+   per-component class changes needed. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-fg: #15151f;
+  --color-white: #101018;
+  --color-ink: #f6f6fb;
+  --color-panel: #ffffff;
+  --color-panel-2: #f2f2f8;
+  --color-border-subtle: rgba(15, 15, 30, 0.08);
+  --color-border-strong: rgba(15, 15, 30, 0.16);
+  --color-accent-violet: #7c3aed;
+  --color-accent-cyan: #0891b2;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: #fff;
+}
+
+/* subtle scrollbar for the dark theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.55);
+}
+
+.accent-gradient-text {
+  background: linear-gradient(90deg, var(--color-accent-violet), var(--color-accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--color-border-subtle);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+[data-theme="light"] .glass-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(250, 250, 255, 0.78));
+  box-shadow: 0 1px 2px rgba(15, 15, 30, 0.04), 0 12px 28px -12px rgba(15, 15, 30, 0.12);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.bg-grid-overlay {
+  --grid-line: rgba(255, 255, 255, 0.025);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+[data-theme="light"] .bg-grid-overlay {
+  --grid-line: rgba(15, 15, 30, 0.05);
+}

@@ -1,0 +1,13 @@
+{
+  "_fitted_from": {
+    "n_scores": 114,
+    "p25": 0.2523,
+    "p50": 0.317,
+    "p75": 0.5046
+  },
+  "ceil": 0.985,
+  "floor": 0.3,
+  "margin_boost": 0.05,
+  "midpoint": 0.317,
+  "scale": 0.1261
+}
